@@ -137,37 +137,6 @@ section{padding:88px 0}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
 
-/* Before / After */
-.ba{background:var(--ink);color:var(--cream);border-radius:32px;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
-.ba::before{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:rgba(255,196,0,.16)}
-.ba h2{font-size:clamp(1.9rem,4vw,2.8rem);max-width:28rem;position:relative}
-.ba .sub{color:rgba(247,239,221,.72);margin-top:14px;max-width:38rem;position:relative}
-.seg{display:inline-flex;background:rgba(247,239,221,.1);border:1px solid rgba(247,239,221,.25);border-radius:999px;padding:5px;margin:30px 0 26px;position:relative;flex-wrap:wrap}
-.seg button{border:0;background:transparent;color:var(--cream);font-weight:700;padding:11px 24px;border-radius:999px;min-height:44px;transition:background .25s,color .25s}
-.seg button[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
-.ba-stage{position:relative;min-height:300px}
-.chaos{position:absolute;inset:0;transition:opacity .5s,transform .5s}
-.chaos span{position:absolute;background:var(--cream);color:var(--ink);font-weight:600;font-size:.9rem;padding:10px 16px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:wobble 3.4s ease-in-out infinite}
-.chaos span:nth-child(1){left:2%;top:6%;transform:rotate(-6deg)}
-.chaos span:nth-child(2){left:34%;top:0;transform:rotate(4deg);animation-delay:.4s}
-.chaos span:nth-child(3){right:4%;top:12%;transform:rotate(-3deg);animation-delay:.8s}
-.chaos span:nth-child(4){left:10%;top:44%;transform:rotate(5deg);animation-delay:1.2s}
-.chaos span:nth-child(5){left:44%;top:52%;transform:rotate(-5deg);animation-delay:.2s}
-.chaos span:nth-child(6){right:8%;top:58%;transform:rotate(3deg);animation-delay:1s}
-.chaos span:nth-child(7){left:26%;bottom:2%;transform:rotate(-2deg);animation-delay:.35s}
-.chaos span.hot{background:var(--red);color:#fff}
-@keyframes wobble{0%,100%{margin-top:0}50%{margin-top:-8px}}
-.after{position:absolute;inset:0;display:grid;align-content:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .5s,transform .5s}
-.after-chips{display:flex;flex-wrap:wrap;gap:16px;align-content:center;min-height:200px}
-.after-chips span{background:var(--green);color:#fff;font-weight:600;padding:14px 20px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:chipin .5s ease both}
-.after-chips span:nth-child(2){animation-delay:.08s}.after-chips span:nth-child(3){animation-delay:.16s}
-.after-chips span:nth-child(4){animation-delay:.24s}.after-chips span:nth-child(5){animation-delay:.32s}
-.after-chips span:nth-child(6){animation-delay:.4s}
-@keyframes chipin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.after-note{margin-top:22px;font-weight:600;display:flex;gap:9px;align-items:center}
-.ba.show-after .chaos{opacity:0;transform:scale(.96);pointer-events:none}
-.ba.show-after .after{opacity:1;transform:none;pointer-events:auto}
-
 /* What changes */
 .changes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .change{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
@@ -483,23 +452,30 @@ footer h4{margin:0 0 16px;font-size:.92rem;letter-spacing:.12em;text-transform:u
 
 
 /* ---------- Owner pain / trust / offer sections (35+) ---------- */
-.pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.pain{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);padding:26px;transition:transform .25s,box-shadow .25s}
-.pain:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.pain .quote{font-family:Montserrat,sans-serif;font-weight:800;font-size:1.22rem;line-height:1.3;margin-bottom:12px}
-.pain .quote mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit;padding:0 2px}
-.pain p{color:var(--muted);font-size:1.02rem}
-.pain .fix{margin-top:16px;font-weight:800;color:var(--green);font-size:1rem}
+/* Sounds familiar — compact cartoon owner panels */
+.comic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.comic{border:2.5px solid var(--ink);border-radius:22px;padding:16px 16px 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:5px 5px 0 rgba(10,10,10,.9);background-image:radial-gradient(rgba(10,10,10,.10) 1.6px,transparent 1.7px);background-size:15px 15px;transition:transform .25s}
+.comic:hover{transform:translateY(-4px) rotate(0deg)}
+.comic.c1{background-color:#FFE9A8;transform:rotate(-.5deg)}
+.comic.c2{background-color:#FFDCC4;transform:rotate(.5deg)}
+.comic.c3{background-color:#DCEDE3;transform:rotate(-.5deg)}
+.comic.c4{background-color:#EFE6F2;transform:rotate(.5deg)}
+.comic .tag{align-self:flex-start;background:var(--ink);color:var(--yellow);border:0;font-family:Montserrat,sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;margin-bottom:12px}
+.speech{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;font-family:Montserrat,sans-serif;font-weight:800;font-size:1.14rem;line-height:1.32;position:relative;min-height:94px;display:flex;align-items:center;margin-bottom:16px}
+.speech::after{content:"";position:absolute;left:36px;bottom:-12px;width:18px;height:18px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.comic svg{width:100%;height:auto;display:block;margin-top:auto}
+.comic .fix{margin:0 -16px;background:var(--ink);color:var(--cream);font-weight:700;font-size:.94rem;line-height:1.4;padding:11px 16px}
+.comic .fix b{color:var(--yellow)}
+@media(max-width:1080px){.comic-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+  .comic-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .comic{padding:12px 12px 0;border-radius:18px;box-shadow:4px 4px 0 rgba(10,10,10,.9)}
+  .comic .tag{font-size:.64rem;letter-spacing:.04em;padding:4px 8px;margin-bottom:10px}
+  .speech{font-size:1rem;padding:10px 11px;min-height:118px;margin-bottom:14px}
+  .speech::after{left:24px}
+  .comic .fix{margin:0 -12px;font-size:.86rem;padding:9px 12px}
+}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.fear-box,.want-box{border-radius:26px;padding:clamp(26px,4vw,40px)}
-.fear-box{background:var(--ink);color:var(--cream)}
-.want-box{background:var(--green);color:#F2F7F0}
-.fear-box h3,.want-box h3{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:22px}
-.fear-box ul,.want-box ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.fear-box li,.want-box li{font-size:1.08rem;line-height:1.5}
-.fear-box li b{color:var(--yellow)}
-.want-box li{display:flex;gap:12px;align-items:flex-start;font-weight:700}
-.want-box .tick{color:var(--yellow);font-weight:800;flex:none}
 .vs-card{background:var(--white);border:2px solid var(--ink);border-radius:26px;overflow:hidden}
 table.vs{width:100%;border-collapse:collapse}
 table.vs th,table.vs td{text-align:left;padding:18px 24px;border-bottom:1px solid var(--line);vertical-align:top;font-size:1.05rem}
@@ -551,10 +527,9 @@ table.vs tr:last-child td{border-bottom:0}
 .check-list li{display:flex;gap:12px;align-items:flex-start}
 .check-list .tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.9rem;margin-top:2px}
 .check-box.dark .tick{background:var(--red)}
-@media(max-width:1080px){.pain-grid{grid-template-columns:1fr 1fr}.offer-days{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1080px){.offer-days{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:980px){.two-col,.sample-grid,.objection-grid{grid-template-columns:1fr}}
 @media(max-width:680px){
-  .pain-grid{grid-template-columns:1fr}
   .offer-days{grid-template-columns:1fr 1fr}
   table.vs th{display:none}
   table.vs tr{display:block;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -577,7 +552,6 @@ table.vs tr:last-child td{border-bottom:0}
   .svc-grid,.price-grid,.errors-grid,.why-grid{grid-template-columns:1fr 1fr}
   .panel.active{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
-  .ba-stage{min-height:380px}
 }
 @media(max-width:760px){
   .nav-links{display:none;position:absolute;top:84px;left:0;right:0;background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:14px;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
@@ -593,15 +567,9 @@ table.vs tr:last-child td{border-bottom:0}
   .hero{padding-top:42px}
   .brand img{height:46px}
   .brand.reverse img{height:52px}
-  .seg{display:flex;width:100%}
-  .seg button{flex:1;padding:11px 10px;font-size:.95rem}
   .svc-grid,.price-grid,.steps,.errors-grid,.why-grid,.changes-grid{grid-template-columns:1fr}
   .trust-strip{grid-template-columns:1fr}
   .flow-card{transform:none;padding:24px}
-  .chaos span{font-size:.8rem;padding:8px 12px}
-  .ba-stage{min-height:500px}
-  .after-chips{min-height:0;gap:12px}
-  .after-chips span{padding:11px 15px;font-size:.9rem}
   .foot-grid{grid-template-columns:1fr}
   .hero h1{font-size:2.35rem}
   .hero h1 .hl{white-space:normal}
@@ -699,15 +667,8 @@ section{padding:56px 0}
 .kicker{margin-bottom:11px}
 .sec-head h2{font-size:clamp(1.85rem,3.8vw,2.7rem);margin-bottom:12px}
 .sec-head p{font-size:1.1rem}
-.ba{border-radius:26px;padding:clamp(24px,4vw,42px)}
-.ba h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
-.seg{margin:22px 0 20px}
-.seg button{padding:9px 20px;min-height:40px}
-.ba-stage{min-height:238px}
-.after-chips{min-height:160px;gap:12px}
-.after-chips span{padding:11px 16px}
-.changes-grid,.pain-grid{gap:14px}
-.change,.pain{padding:21px}
+.changes-grid{gap:14px}
+.change{padding:21px}
 .change h3{margin-bottom:7px}
 .when{margin-top:13px}
 .svc-grid,.errors-grid,.price-grid,.tools-grid{gap:15px}
@@ -775,9 +736,6 @@ table.timelines th,table.timelines td,table.vs th,table.vs td{padding:13px 19px}
 .lead-form label{margin-bottom:12px}
 footer{padding:46px 0 32px;margin-top:56px}
 .foot-grid{gap:34px;margin-bottom:34px}
-.fear-box,.want-box{border-radius:22px;padding:clamp(22px,3.2vw,32px)}
-.fear-box h3,.want-box h3{margin-bottom:17px}
-.fear-box ul,.want-box ul{gap:12px}
 .risk-note{margin-top:18px;padding:20px 24px;border-radius:16px}
 .offer{border-radius:26px;padding:clamp(25px,4vw,44px)}
 .offer h2{font-size:clamp(1.85rem,3.8vw,2.7rem);margin-bottom:12px}
@@ -797,7 +755,6 @@ footer{padding:46px 0 32px;margin-top:56px}
 .chat-panel{bottom:88px}
 @media(max-width:980px){
   .hero-grid{gap:32px}
-  .ba-stage{min-height:320px}
 }
 @media(max-width:680px){
   /* Mobile: restore full-size type so nothing gets tiny; keep tighter spacing */
@@ -813,7 +770,6 @@ footer{padding:46px 0 32px;margin-top:56px}
   .btn{min-height:50px;padding:12px 20px}
   .sec-head{margin-bottom:25px}
   .sec-head h2{font-size:1.8rem}
-  .ba-stage{min-height:440px}
   .flow-card{padding:21px}
   .trust-strip{margin-top:28px}
   .marquee{margin-top:30px}
@@ -996,82 +952,157 @@ footer{padding:46px 0 32px;margin-top:56px}
     </div>
   </section>
 
-  <!-- OWNER PAIN -->
-  <section id="pain">
+  <!-- OWNER PAIN: cartoon owners -->
+  <section id="pain" style="padding-top:36px;padding-bottom:48px">
     <div class="wrap">
-      <div class="sec-head reveal">
+      <div class="sec-head reveal" style="margin-bottom:24px">
         <p class="kicker">Sound familiar?</p>
-        <h2>The business runs. The system leaks.</h2>
-        <p>You built this business over years. Customers trust you. But daily work still depends on memory, diary and one staff member — and that is where money quietly slips.</p>
+        <h2>Owners say this every day.</h2>
+        <p>Four small leaks. Customers and money slip away quietly.</p>
       </div>
-      <div class="pain-grid">
-        <article class="pain reveal"><p class="quote">“Customer called. <mark>Nobody followed up.</mark>”</p><p>The enquiry sat in a missed call or an old chat. By the time anyone remembered, the customer had bought elsewhere.</p><p class="fix">Fix: every enquiry saved, follow-up list daily.</p></article>
-        <article class="pain reveal d1"><p class="quote">“Payment pending. <mark>Awkward to ask again.</mark>”</p><p>You do not want to spoil the relationship, so dues sit for weeks while your own payments are due.</p><p class="fix">Fix: polite payment reminder, sent on schedule.</p></article>
-        <article class="pain reveal d2"><p class="quote">“Google shows <mark>wrong timing.</mark>”</p><p>Customer reaches a closed shop that is actually open — or calls a number nobody picks up.</p><p class="fix">Fix: correct hours, photos, number and services.</p></article>
-        <article class="pain reveal d3"><p class="quote">“Staff says <mark>ho gaya. Proof nahi.</mark>”</p><p>Work is reported done, but there is no list, no record, nothing you can check in one minute.</p><p class="fix">Fix: staff work visible in one simple report.</p></article>
-        <article class="pain reveal"><p class="quote">“Beta / beti says <mark>online karo. Time nahi hai.</mark>”</p><p>You know they are right. But the shop, staff and customers take the whole day, every day.</p><p class="fix">Fix: we set it up. You do not learn 10 apps.</p></article>
-        <article class="pain reveal d1"><p class="quote">“Younger competitor <mark>Google par dikh raha hai.</mark>”</p><p>Less experience, weaker work — but customers find him first because he looks ready online.</p><p class="fix">Fix: your experience, finally visible.</p></article>
-        <article class="pain reveal d2"><p class="quote">“<mark>Diary kho gayi</mark> to customer gaya.”</p><p>Names, numbers, dues and promises live in one notebook. One lost page can lose a customer.</p><p class="fix">Fix: customer list saved, backed up, yours.</p></article>
-        <article class="pain reveal d3"><p class="quote">“Ek staff chhutti par, <mark>pura system ruk gaya.</mark>”</p><p>Only one person knows the passwords, the customers and what is pending. When he is away, work stops.</p><p class="fix">Fix: system holds the process, not one person.</p></article>
-      </div>
+      <div class="comic-grid">
 
-      <div class="two-col" style="margin-top:26px">
-        <div class="fear-box reveal">
-          <h3>What owners worry about — answered straight</h3>
-          <ul>
-            <li><b>“Pehle agency ne paisa liya, kaam nahi hua.”</b> We audit first, then give exact scope, timeline and price in writing before work starts.</li>
-            <li><b>“Mujhe tech nahi aata, bewakoof lagunga.”</b> You never need to learn complicated tech. We set up, train staff in simple language, and stay on call.</li>
-            <li><b>“Control mere haath se chala jayega.”</b> Your number, your accounts, your customer data — always in your name. You can leave and everything stays with you.</li>
-            <li><b>“Staff misuse karega / customer ko spam jayega.”</b> Clear roles, visible work, and messages only to customers who agreed. No bulk spam, ever.</li>
-            <li><b>“Payment ke baad gayab ho jayenge.”</b> Monthly owner report, support on call/WhatsApp, and an exit process agreed in writing at the start.</li>
-          </ul>
-        </div>
-        <div class="want-box reveal d1">
-          <h3>What you actually want</h3>
-          <ul>
-            <li><span class="tick">✓</span>More customers, without daily tension</li>
-            <li><span class="tick">✓</span>Payment on time, without awkward asking</li>
-            <li><span class="tick">✓</span>Staff accountability you can see in one minute</li>
-            <li><span class="tick">✓</span>Business looks modern to customers and your children</li>
-            <li><span class="tick">✓</span>Less dependence on memory and diary</li>
-            <li><span class="tick">✓</span>Peace of mind — and respect in the market you earned</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+        <article class="comic c1 reveal">
+          <span class="tag">Worried · Missed enquiry</span>
+          <p class="speech">&ldquo;Customer called&hellip; nobody followed up!&rdquo;</p>
+          <svg viewBox="0 0 220 190" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 30c6 9 9 14 9 19a9 9 0 1 1-18 0c0-5 3-10 9-19z" fill="#7FC8E8" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M172 16c5 7 7 11 7 15a7 7 0 1 1-14 0c0-4 2-8 7-15z" fill="#7FC8E8" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M38 190c4-38 32-56 72-56s68 18 72 56z" fill="#0F4D33" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M168 166q12-16 8-34" fill="none" stroke="#0F4D33" stroke-width="16"/>
+            <rect x="98" y="112" width="24" height="26" fill="#9A6A42"/>
+            <path d="M92 134l18 20 18-20-10-4-8 10-8-10z" fill="#F7EFDD" stroke="#0A0A0A" stroke-width="2.5"/>
+            <circle cx="66" cy="84" r="9" fill="#B57E52" stroke="#0A0A0A" stroke-width="3"/>
+            <circle cx="154" cy="84" r="9" fill="#B57E52" stroke="#0A0A0A" stroke-width="3"/>
+            <ellipse cx="110" cy="80" rx="43" ry="47" fill="#B57E52" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M68 80c-3-22 6-38 20-45-8 12-11 27-9 45z" fill="#D9D9D9" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M152 80c3-22-6-38-20-45 8 12 11 27 9 45z" fill="#D9D9D9" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M88 52q22-7 44 0" fill="none" stroke="#0A0A0A" stroke-width="2.5" opacity=".5"/>
+            <path d="M76 66q13-9 27-4M117 62q14-5 27 4" fill="none" stroke="#0A0A0A" stroke-width="5"/>
+            <circle cx="90" cy="84" r="16" fill="rgba(255,255,255,.25)" stroke="#0A0A0A" stroke-width="3"/>
+            <circle cx="130" cy="84" r="16" fill="rgba(255,255,255,.25)" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M106 82h8M74 80l-7-3M146 80l7-3" stroke="#0A0A0A" stroke-width="3"/>
+            <circle cx="95" cy="84" r="3.6" fill="#0A0A0A"/>
+            <circle cx="135" cy="84" r="3.6" fill="#0A0A0A"/>
+            <path d="M110 88q-5 11 3 14" fill="none" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M86 112q12-8 24-1 12-7 24 1-8 9-24 5-16 4-24-5z" fill="#D9D9D9" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M94 125q5-5 11 0 5 5 11 0 5-5 10 0" fill="none" stroke="#0A0A0A" stroke-width="3.5"/>
+            <g transform="rotate(10 178 104)">
+              <rect x="162" y="76" width="32" height="56" rx="8" fill="#0A0A0A"/>
+              <rect x="167" y="84" width="22" height="36" rx="3" fill="#FFF3C4"/>
+              <path d="M172 96q6-6 12 0M172 106q6-6 12 0" fill="none" stroke="#F26B0F" stroke-width="3"/>
+              <circle cx="178" cy="126" r="3" fill="#F7EFDD"/>
+            </g>
+            <circle cx="197" cy="70" r="13" fill="#C1272D" stroke="#0A0A0A" stroke-width="2.5"/>
+            <text x="197" y="77" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#fff">!</text>
+            <circle cx="163" cy="124" r="10" fill="#B57E52" stroke="#0A0A0A" stroke-width="3"/>
+          </svg>
+          <p class="fix"><b>&#10003; Fix:</b> every enquiry saved, daily follow-up list.</p>
+        </article>
 
-  <!-- BEFORE / AFTER -->
-  <section id="problem">
-    <div class="wrap">
-      <div class="ba reveal" id="baBox">
-        <h2>Before chaos. After flow.</h2>
-        <p class="sub">You are busy running the business. Enquiries get missed and follow-ups depend on memory. That is not a people problem — it is a system problem. Same business, same team; the difference is a system that remembers, replies and follows up.</p>
-        <div class="seg" role="group" aria-label="Toggle before and after">
-          <button id="btnChaos" aria-pressed="true">Before chaos</button>
-          <button id="btnFlow" aria-pressed="false">After HUMNTek</button>
-        </div>
-        <div class="ba-stage">
-          <div class="chaos" aria-hidden="true">
-            <span class="hot">Missed call × 6</span>
-            <span class="hot">“Sir, payment done?”</span>
-            <span class="hot">Diary page lost</span>
-            <span class="hot">Lead from Tuesday?</span>
-            <span class="hot">Google shows closed</span>
-            <span class="hot">Reminder forgotten</span>
-          </div>
-          <div class="after">
-            <div class="after-chips">
-              <span>Missed call gets a WhatsApp reply</span>
-              <span>Payment reminder sent</span>
-              <span>Every enquiry saved</span>
-              <span>Follow-up due today</span>
-              <span>Google hours updated</span>
-              <span>Booking reminder sent</span>
-            </div>
-            <p class="after-note"><span class="dot-live"></span> You see one clean report. The system did the chasing.</p>
-          </div>
-        </div>
+        <article class="comic c2 reveal d1">
+          <span class="tag">Frustrated · Payment pending</span>
+          <p class="speech">&ldquo;Payment pending again. Awkward to ask!&rdquo;</p>
+          <svg viewBox="0 0 220 190" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 84q-9-11 0-22 9-11 0-22M178 84q9-11 0-22-9-11 0-22" fill="none" stroke="#C1272D" stroke-width="4"/>
+            <path d="M38 190c4-38 32-56 72-56s68 18 72 56z" fill="#F26B0F" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M164 180q-9-11-13-20" fill="none" stroke="#D95D08" stroke-width="15"/>
+            <rect x="98" y="112" width="24" height="26" fill="#7C4F2C"/>
+            <path d="M92 134l18 20 18-20-10-4-8 10-8-10z" fill="#0A0A0A"/>
+            <circle cx="66" cy="84" r="9" fill="#96613A" stroke="#0A0A0A" stroke-width="3"/>
+            <circle cx="154" cy="84" r="9" fill="#96613A" stroke="#0A0A0A" stroke-width="3"/>
+            <ellipse cx="110" cy="80" rx="43" ry="47" fill="#96613A" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M67 78c-2-30 18-48 43-48s45 18 43 48c-6-20-16-30-30-33-16 8-34 6-45-4-5 9-8 22-11 37z" fill="#171717" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M74 72l30 10M146 72l-30 10" stroke="#0A0A0A" stroke-width="6"/>
+            <circle cx="90" cy="92" r="3.8" fill="#0A0A0A"/>
+            <circle cx="130" cy="92" r="3.8" fill="#0A0A0A"/>
+            <path d="M110 94q-5 10 3 13" fill="none" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M84 112q13-9 26-2 13-7 26 2-9 10-26 6-17 4-26-6z" fill="#171717"/>
+            <rect x="91" y="122" width="38" height="15" rx="5" fill="#fff" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M100 123v13M110 123v13M120 123v13M92 129h36" stroke="#0A0A0A" stroke-width="2"/>
+            <g transform="rotate(7 172 149)">
+              <rect x="142" y="116" width="60" height="66" rx="4" fill="#fff" stroke="#0A0A0A" stroke-width="3"/>
+              <path d="M142 120a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v14h-60z" fill="#C1272D"/>
+              <text x="172" y="130" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">PENDING</text>
+              <text x="172" y="160" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="26" fill="#0A0A0A">&#8377;</text>
+              <path d="M153 168h38M153 176h26" stroke="#C9B98F" stroke-width="3"/>
+            </g>
+            <circle cx="145" cy="160" r="10" fill="#96613A" stroke="#0A0A0A" stroke-width="3"/>
+          </svg>
+          <p class="fix"><b>&#10003; Fix:</b> polite payment reminders, sent on time.</p>
+        </article>
+
+        <article class="comic c3 reveal d2">
+          <span class="tag">Confused · Google timing</span>
+          <p class="speech">&ldquo;Google says closed? But we are open!&rdquo;</p>
+          <svg viewBox="0 0 220 190" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <text x="24" y="46" font-family="Montserrat,sans-serif" font-weight="800" font-size="30" fill="#F26B0F" transform="rotate(-10 24 46)">?</text>
+            <text x="184" y="52" font-family="Montserrat,sans-serif" font-weight="800" font-size="38" fill="#0F4D33" transform="rotate(12 184 52)">?</text>
+            <path d="M38 190c4-38 32-56 72-56s68 18 72 56z" fill="#8E1318" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M56 190l96-58 24 14-80 44z" fill="#FFC400" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M166 160q22-34 4-68" fill="none" stroke="#8E1318" stroke-width="15"/>
+            <rect x="98" y="112" width="24" height="26" fill="#8A5A34"/>
+            <path d="M88 138q22 16 44 0" fill="none" stroke="#FFC400" stroke-width="5" stroke-dasharray="0.1 9"/>
+            <circle cx="64" cy="98" r="5" fill="#FFC400" stroke="#0A0A0A" stroke-width="2"/>
+            <circle cx="156" cy="98" r="5" fill="#FFC400" stroke="#0A0A0A" stroke-width="2"/>
+            <g transform="rotate(-5 110 82)">
+              <circle cx="110" cy="26" r="15" fill="#171717" stroke="#0A0A0A" stroke-width="3"/>
+              <ellipse cx="110" cy="80" rx="43" ry="47" fill="#A96F42" stroke="#0A0A0A" stroke-width="3"/>
+              <path d="M67 78c-2-30 18-47 43-47s45 17 43 47c-4-18-12-29-24-34-14 7-32 6-44-3-8 8-14 20-18 37z" fill="#171717" stroke="#0A0A0A" stroke-width="3"/>
+              <circle cx="110" cy="70" r="4" fill="#C1272D"/>
+              <path d="M76 66q13-8 27-3M117 73q13-3 27 1" fill="none" stroke="#0A0A0A" stroke-width="5"/>
+              <circle cx="86" cy="85" r="3.6" fill="#0A0A0A"/>
+              <circle cx="126" cy="85" r="3.6" fill="#0A0A0A"/>
+              <path d="M110 88q-5 11 3 14" fill="none" stroke="#0A0A0A" stroke-width="3"/>
+              <ellipse cx="118" cy="115" rx="6" ry="8" fill="#7A2E2E" stroke="#0A0A0A" stroke-width="2.5"/>
+            </g>
+            <circle cx="169" cy="88" r="10" fill="#A96F42" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M184 66q7 8 5 17M194 60q9 11 6 24" fill="none" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M38 82c-13 0-21 9-21 20 0 14 21 32 21 32s21-18 21-32c0-11-8-20-21-20z" fill="#C1272D" stroke="#0A0A0A" stroke-width="3"/>
+            <circle cx="38" cy="102" r="10" fill="#fff" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M38 96v6l5 4" fill="none" stroke="#0A0A0A" stroke-width="2.5"/>
+          </svg>
+          <p class="fix"><b>&#10003; Fix:</b> correct hours, photos and number.</p>
+        </article>
+
+        <article class="comic c4 reveal d3">
+          <span class="tag">Tired · Staff follow-up</span>
+          <p class="speech">&ldquo;Whole day chasing staff for follow-ups&hellip;&rdquo;</p>
+          <svg viewBox="0 0 220 190" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <text x="166" y="42" font-family="Montserrat,sans-serif" font-weight="800" font-size="26" fill="#0F4D33" transform="rotate(8 166 42)">Z</text>
+            <text x="190" y="66" font-family="Montserrat,sans-serif" font-weight="800" font-size="19" fill="#0F4D33" transform="rotate(8 190 66)">z</text>
+            <path d="M38 190c6-34 34-50 72-50s66 16 72 50z" fill="#FFFDF7" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M94 142l16 18 16-18" fill="none" stroke="#0F4D33" stroke-width="4"/>
+            <path d="M110 162v24" stroke="#C9B98F" stroke-width="3"/>
+            <circle cx="110" cy="170" r="2.6" fill="#0A0A0A"/>
+            <circle cx="110" cy="182" r="2.6" fill="#0A0A0A"/>
+            <rect x="98" y="116" width="24" height="26" fill="#7C4F2C"/>
+            <circle cx="66" cy="88" r="9" fill="#8D5A33" stroke="#0A0A0A" stroke-width="3"/>
+            <circle cx="154" cy="88" r="9" fill="#8D5A33" stroke="#0A0A0A" stroke-width="3"/>
+            <ellipse cx="110" cy="84" rx="43" ry="44" fill="#8D5A33" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M68 86c0 42 18 58 42 58s42-16 42-58c-8 26-22 34-42 34s-34-8-42-34z" fill="#262626" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M84 128q6 8 14 10M136 128q-6 8-14 10" fill="none" stroke="#8A8A8A" stroke-width="2.5"/>
+            <ellipse cx="110" cy="128" rx="9" ry="12" fill="#6E2727" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M103 134q7 5 14 0" fill="none" stroke="#E88A8A" stroke-width="3"/>
+            <path d="M62 74C54 30 80 10 110 10s56 20 48 64c-14-16-30-24-48-24s-34 8-48 24z" fill="#FFC400" stroke="#0A0A0A" stroke-width="3"/>
+            <path d="M70 54q40-24 80 0M79 35q31-17 62 0" fill="none" stroke="#F26B0F" stroke-width="3"/>
+            <circle cx="110" cy="25" r="9" fill="#F26B0F" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M76 78q13-4 27 0M117 78q13-4 27 0" fill="none" stroke="#0A0A0A" stroke-width="5"/>
+            <path d="M80 90q10 6 20 0M120 90q10 6 20 0" fill="none" stroke="#0A0A0A" stroke-width="3.5"/>
+            <path d="M83 99q7 4 14 0M123 99q7 4 14 0" fill="none" stroke="#0A0A0A" stroke-width="2.5" opacity=".55"/>
+            <path d="M110 92q-5 10 3 13" fill="none" stroke="#0A0A0A" stroke-width="3"/>
+            <g transform="rotate(-6 52 150)">
+              <rect x="24" y="116" width="56" height="68" rx="7" fill="#9A6A3B" stroke="#0A0A0A" stroke-width="3"/>
+              <rect x="31" y="126" width="42" height="52" fill="#fff" stroke="#0A0A0A" stroke-width="2"/>
+              <rect x="42" y="110" width="20" height="12" rx="4" fill="#C9C9C9" stroke="#0A0A0A" stroke-width="2.5"/>
+              <path d="M37 136h8v8h-8zM37 150h8v8h-8zM37 164h8v8h-8z" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+              <path d="M50 140h17M50 154h17M50 168h12" stroke="#C9B98F" stroke-width="3"/>
+            </g>
+            <circle cx="81" cy="163" r="10" fill="#8D5A33" stroke="#0A0A0A" stroke-width="3"/>
+          </svg>
+          <p class="fix"><b>&#10003; Fix:</b> staff work in one simple report.</p>
+        </article>
+
       </div>
     </div>
   </section>
@@ -2045,26 +2076,6 @@ footer{padding:46px 0 32px;margin-top:56px}
   },{threshold:.05,rootMargin:'0px 0px 120px 0px'});
   els.forEach(function(e){io.observe(e)});
   setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2800);
-})();
-
-// Before / After toggle (auto-flips once when scrolled into view)
-(function(){
-  var box=document.getElementById('baBox'),
-      bC=document.getElementById('btnChaos'),
-      bF=document.getElementById('btnFlow');
-  function set(after){
-    box.classList.toggle('show-after',after);
-    bC.setAttribute('aria-pressed',String(!after));
-    bF.setAttribute('aria-pressed',String(after));
-  }
-  bC.addEventListener('click',function(){set(false)});
-  bF.addEventListener('click',function(){set(true)});
-  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io=new IntersectionObserver(function(en){
-      if(en[0].isIntersecting){setTimeout(function(){set(true)},1400);io.disconnect();}
-    },{threshold:.35});
-    io.observe(box);
-  }
 })();
 
 // Vertical tabs
