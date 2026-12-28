@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://duke2nuke.github.io/humntek-website/sitemap.xml
