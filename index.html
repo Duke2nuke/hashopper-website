@@ -917,6 +917,141 @@ footer h4{font-size:1rem;margin-bottom:12px}
   .mobile-bar .btn{min-height:52px;padding:11px 8px;font-size:.98rem}
 }
 </style>
+<style>
+/* Laptop zoom-out: desktop at ~50-60% of original scale. Mobile/tablet unchanged. */
+@media(min-width:981px){
+  html{scroll-padding-top:48px}
+  body{font-size:.88rem;line-height:1.5}
+  .wrap{width:min(920px,100% - 48px)}
+  .btn{min-height:40px;padding:8px 18px;font-size:.88rem;border-width:2px}
+  .brand{min-height:38px}
+  .brand img{height:28px}
+  footer .brand img{height:34px}
+  .logo-hopper-img{height:60px}
+  .nav{gap:18px;padding:10px 0}
+  .nav-links{gap:16px}
+  .nav-links a{font-size:.85rem;padding:8px 2px;min-height:38px}
+  .nav .btn{min-height:38px;padding:6px 15px;font-size:.85rem}
+  .hero-main{padding:8px 0 30px;gap:36px;grid-template-columns:1.05fr .8fr}
+  .hero-logo{width:170px;margin-bottom:10px}
+  .hero-kicker{font-size:.68rem;margin-bottom:9px}
+  .hero h1{font-size:clamp(1.9rem,3.4vw,2.55rem);margin-bottom:10px}
+  .hero .lede{font-size:clamp(1.05rem,1.7vw,1.28rem)}
+  .hero-sub{margin-top:8px;font-size:.9rem;max-width:28rem}
+  .hero-ctas{gap:10px;margin-top:18px}
+  .hero-trust-line{margin-top:11px;font-size:.82rem}
+  .hero-art img,.art-card img,.case img{border-radius:16px;border-width:2.5px}
+  .hero-art img{box-shadow:7px 8px 0 rgba(245,166,35,.85)}
+  .hero-badge{font-size:.95rem;padding:3px 11px 5px;bottom:13px;left:-10px}
+  .hero-say{font-size:.95rem}
+  .ticker{padding:6px 0;border-block-width:2.5px}
+  .ticker-track{font-size:.95rem;gap:16px}
+  section,.big-sec{padding:38px 0}
+  .page>section:first-of-type{padding-top:34px !important}
+  .eyebrow{font-size:.68rem;margin-bottom:8px}
+  .mega{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:20px}
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-size:1.9rem;margin-bottom:8px}
+  .sec-head p{font-size:.92rem}
+  .problem-grid,.brand-cards{gap:14px}
+  .problem-card{border-radius:16px;padding:16px;border-width:2px}
+  .problem-card .q{font-size:1.1rem}
+  .problem-card h3{font-size:1.05rem;margin:5px 0 6px}
+  .problem-card p{font-size:.85rem}
+  .steps{gap:14px}
+  .steps::before{top:26px;border-top-width:4px}
+  .journey .step{border-radius:16px;padding:16px;border-width:2px}
+  .step .hop-dot{width:52px;height:52px;margin-bottom:10px;border-width:2px}
+  .step .hop-dot svg{height:32px;width:32px}
+  .step-num{font-size:1.3rem}
+  .step .n{font-size:.95rem}
+  .step h3{font-size:1.05rem;margin:1px 0 5px}
+  .step p{font-size:.85rem}
+  .svc-intro{font-size:.95rem;margin:-6px 0 22px}
+  .img-strip{gap:14px;margin-bottom:24px}
+  .img-strip img{border-radius:14px;border-width:2px;box-shadow:5px 6px 0 rgba(15,62,46,.85)}
+  .img-strip figcaption{padding-top:10px}
+  .img-strip figcaption b{font-size:1.02rem;margin-bottom:3px}
+  .img-strip figcaption span{font-size:.85rem}
+  .svc-grid{gap:12px}
+  .svc{border-radius:15px;padding:16px 18px;grid-template-columns:36px 1fr;gap:11px;border-width:2px}
+  .svc .no{width:36px;height:36px;border-width:2px;font-size:.95rem}
+  .svc h3{font-size:1.1rem;margin-bottom:4px}
+  .svc p{font-size:.86rem}
+  .svc .out{margin-top:5px}
+  .svc-price{margin-top:9px;padding:3px 12px;border-width:2px;font-size:.85rem}
+  .svc-price span{font-size:.8rem}
+  .rows-note{margin-top:14px;font-size:.9rem}
+  .work-grid{gap:24px}
+  .group-title{font-size:1.15rem;margin:24px 0 14px}
+  .tick-list{gap:8px;font-size:.88rem}
+  .buyer-path{gap:6px;font-size:.84rem}
+  .buyer-path span{padding:5px 11px;border-width:2px}
+  .result-box{border-radius:15px;padding:16px 18px;margin-top:16px;border-width:2px}
+  .result-box h3{font-size:1.1rem;margin-bottom:5px}
+  .result-box p{font-size:.88rem}
+  .promise{border-radius:16px;border-width:2px}
+  .promise-head{font-size:.95rem}
+  .promise-head span,.promise-row span{padding:9px 14px}
+  .promise-row{font-size:.86rem}
+  .own-line{font-size:1.05rem;margin-top:18px}
+  .brand-cards{margin-top:24px}
+  .sticker{border-radius:16px;padding:16px;border-width:2px}
+  .sticker .art{height:56px;margin-bottom:9px}
+  .sticker h3{font-size:1.05rem;margin-bottom:5px}
+  .sticker p{font-size:.85rem}
+  .route-grid{gap:14px;margin-bottom:24px}
+  .route{border-radius:16px;padding:18px;border-width:2px}
+  .route h3{font-size:1.15rem;margin-bottom:6px}
+  .route .amt{font-size:1.3rem;margin:8px 0 2px}
+  .route p{font-size:.88rem}
+  .price-grid{gap:14px}
+  .plan{border-radius:16px;padding:18px 16px;border-width:2px}
+  .plan .tag{font-size:.82rem;margin-bottom:7px}
+  .plan h3{font-size:1.2rem;margin-bottom:5px}
+  .plan>p{font-size:.85rem}
+  .plan .amount{font-size:1.4rem;margin:11px 0 1px}
+  .price-grid.four .plan{padding:16px 14px}
+  .price-grid.four .amount{font-size:1.28rem}
+  .plan .per{font-size:.85rem;margin-bottom:4px}
+  .plan ul{gap:6px;font-size:.85rem;margin:10px 0 14px}
+  .plan .pop{font-size:.78rem;padding:1px 10px}
+  .growth-banner{border-radius:16px;padding:18px;margin-bottom:14px;border-width:2px;gap:18px}
+  .growth-banner h3{font-size:1.2rem;margin-bottom:5px}
+  .growth-banner p{font-size:.88rem}
+  .growth-banner .amt{font-size:1.6rem}
+  .growth-banner .amt small{font-size:.85rem}
+  .addon-grid{border-radius:16px;padding:6px 18px;gap:0 28px;border-width:2px}
+  .addon{padding:8px 0;font-size:.88rem}
+  .terms{margin-top:14px;font-size:.84rem}
+  .faq{max-width:620px;gap:9px}
+  .faq-item{border-radius:14px;border-width:2px}
+  .faq-q{padding:12px 16px;font-size:.95rem;min-height:44px;gap:11px}
+  .faq-q .plus{width:26px;height:26px;border-width:2px;font-size:.9rem}
+  .faq-a p{padding:0 16px 14px;font-size:.88rem}
+  .contact{border-radius:20px;padding:32px}
+  .contact-grid{gap:28px}
+  .contact h2{font-size:1.9rem;margin-bottom:9px}
+  .contact .sub{font-size:.92rem;margin-bottom:16px}
+  .contact-ctas{gap:10px}
+  .contact-points{margin-top:16px;gap:6px;font-size:.88rem}
+  .lead-form{border-radius:16px;padding:18px}
+  .lead-form h3{font-size:1.1rem;margin-bottom:4px}
+  .lead-form .form-sub{margin-bottom:12px;font-size:.9rem}
+  .lead-form label{margin-bottom:9px;font-size:.9rem}
+  .lead-form input,.lead-form select{margin-top:4px;padding:8px 10px;font-size:.9rem;border-width:2px;border-radius:9px;min-height:42px}
+  .form-note{margin-top:9px;font-size:.8rem}
+  footer{margin-top:38px;padding:28px 0 22px}
+  .foot-grid{gap:24px;margin-bottom:22px}
+  .foot-brand p{margin-top:9px;font-size:.9rem}
+  footer h4{font-size:.9rem;margin-bottom:8px}
+  .foot-links{gap:3px}
+  .foot-links a{min-height:34px;padding:3px 0;font-size:.9rem}
+  .foot-links span{font-size:.9rem}
+  .foot-bar{padding-top:12px;font-size:.8rem}
+  .legal-line{margin-top:12px;font-size:.76rem}
+}
+</style>
 
 </head>
 
