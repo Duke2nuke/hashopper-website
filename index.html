@@ -209,7 +209,7 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
 .foot-bar{border-top:2px dotted rgba(217,237,184,.4);padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:rgba(217,237,184,.7);font-size:.98rem}
 
 .mobile-bar{display:none}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal{opacity:1;transform:none}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-lockup svg{animation:none}html{scroll-behavior:auto}}
 
@@ -247,7 +247,7 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
 }
 </style>
 </head>
-<body>
+<body data-page="home">
 
 <!-- Hopper + doodle symbols. The hopper IS the H — never add a second one. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -300,14 +300,14 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
   <span class="hero-say" aria-hidden="true">hop! enquiry saved ✓</span>
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="#top" aria-label="Hashopper home"><svg aria-hidden="true"><use href="#hopper"/></svg><span class="wm">ashopper</span></a>
+      <a class="brand" href="#home" aria-label="Hashopper home"><svg aria-hidden="true"><use href="#hopper"/></svg><span class="wm">ashopper</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#top">Home</a>
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#services" data-nav="services">Services</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
         <a class="btn btn-marigold" href="https://wa.me/919319173442?text=Hi%20Hashopper%2C%20I%20want%20to%20know%20more%20about%20your%20services%20for%20my%20business." target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </nav>
@@ -325,13 +325,211 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
         <a class="btn btn-leafline" href="tel:+919319173442">Call +91 93191 73442</a>
       </div>
       <p class="hero-note">Free audit first. No jargon, promise.<span class="hand">← start here!</span></p>
+      <ul class="trust-strip" aria-label="How we work">
+        <li>We visit you</li><li>Plain language</li><li>Price agreed first</li><li>One person to call</li>
+      </ul>
+    </div>
+    <div class="page-hero" data-hero="services">
+      <h1>Pick the hop you need</h1>
+      <p>One service, or the full system. Price and time agreed first, in writing.</p>
+    </div>
+    <div class="page-hero" data-hero="work">
+      <h1>Work we run ourselves</h1>
+      <p>No borrowed logos. This is our own family business, on the same system.</p>
+    </div>
+    <div class="page-hero" data-hero="about">
+      <h1>Tech people who actually show up</h1>
+      <p>Nearby. Plain. Honest.</p>
+    </div>
+    <div class="page-hero" data-hero="contact">
+      <h1>Say hi. We'll hop over.</h1>
+      <p>Free audit within 24 hours. No jargon, no obligation.</p>
     </div>
   </div>
 </header>
 
 <main>
+
+<!-- HOME: six short sections. Detail lives on Services / Work / About / Contact. -->
+<div class="page" data-page="home">
+
+<!-- 2 · PICK YOUR PROBLEM -->
+<section id="problems">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>Pick your problem</h2>
+      <p>Tap the one that sounds like your business. We fix that first.</p>
+      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
+    </div>
+    <div class="sticker-grid">
+      <a class="sticker problem reveal" href="#services">
+        <div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="52" cy="48" r="32"/><path d="M76 72 L102 98"/><path d="M52 34 V62M38 48 H66" stroke="#C47F0A"/></svg></div>
+        <h3>Customers can't find us</h3>
+        <p>We fix your Google profile and help AI tools name your business.</p>
+        <span class="go">Be found →</span>
+      </a>
+      <a class="sticker problem reveal" href="#services">
+        <div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M104 48a42 42 0 0 1-62 37L18 92l7-23A42 42 0 1 1 104 48Z"/><path d="M44 40 Q60 66 80 70" stroke="#C47F0A"/></svg></div>
+        <h3>Enquiries get missed</h3>
+        <p>WhatsApp replies in seconds, even when your hands are full.</p>
+        <span class="go">Never miss →</span>
+      </a>
+      <a class="sticker problem reveal" href="#services">
+        <div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 78 L84 30 V86 L20 60 Z"/><path d="M34 66 V92 H52 V72"/><path d="M94 44 Q104 58 94 72" stroke="#C47F0A"/></svg></div>
+        <h3>Not enough new people</h3>
+        <p>Posts, reels and local ads that send people to your WhatsApp.</p>
+        <span class="go">Reach new →</span>
+      </a>
+      <a class="sticker problem reveal" href="#services">
+        <div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 14 a34 34 0 0 1 34 34 c0 24 8 30 12 34 H14 c4-4 12-10 12-34 a34 34 0 0 1 34-34Z"/><path d="M48 94 a12 12 0 0 0 24 0" stroke="#C47F0A"/></svg></div>
+        <h3>Follow-ups get forgotten</h3>
+        <p>Reminders for bookings and payments go on their own.</p>
+        <span class="go">Stay organised →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PROOF -->
+<section style="padding-top:0" id="proof">
+  <div class="wrap">
+    <article class="panel leaf reveal">
+      <div class="work-shot" role="img" aria-label="Brandity website preview">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">brandity.co.in</span></div>
+        <div class="work-body">
+          <p class="work-name">Brandity</p>
+          <p class="work-sub">Corporate gifting and printing, Faridabad.</p>
+          <span class="p-cta">Send WhatsApp message</span>
+        </div>
+        <svg class="peek-shot" aria-hidden="true"><use href="#hopper"/></svg>
+      </div>
+      <div>
+        <h3>Brandity: we use it ourselves</h3>
+        <p class="lead">Our own family business runs on this system first.</p>
+        <ul>
+          <li>Buyers reach WhatsApp in one tap</li>
+          <li>Google and AI answers fixed</li>
+          <li>Enquiries, quotes and payments in one place</li>
+        </ul>
+        <p style="margin-top:26px"><a class="btn btn-green" href="#work">See the work</a></p>
+        <span class="hand-note">tested on our own money first ✓</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 4 · HOW IT WORKS -->
+<section style="padding-top:0" id="steps">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>Three easy steps</h2>
+      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
+    </div>
+    <div class="steps three">
+      <div class="step reveal"><div class="hop-dot"><span class="step-num">1</span></div><h3>We visit</h3><p>Free audit at your place. Score, top leaks, fix plan in 24 hours.</p></div>
+      <div class="step reveal"><div class="hop-dot"><span class="step-num">2</span></div><h3>We set up</h3><p>Google, WhatsApp, website, automation. Done for you.</p></div>
+      <div class="step reveal"><div class="hop-dot"><span class="step-num">3</span></div><h3>We stay</h3><p>Monthly report, support on call and WhatsApp. One person.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · WHY HASHOPPER + PRICE GUIDANCE -->
+<section style="padding-top:0" id="why">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>Why Hashopper?</h2>
+      <p>Tech people who actually show up.</p>
+      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
+    </div>
+    <div class="sticker-grid three-col" style="margin-bottom:30px">
+      <div class="sticker reveal"><h3>Nearby</h3><p>Delhi NCR and Chennai. We visit in person, not just on Zoom.</p></div>
+      <div class="sticker reveal"><h3>Plain</h3><p>Simple words and one-page instructions you can actually follow.</p></div>
+      <div class="sticker reveal"><h3>Honest</h3><p>Price first, timelines in writing, accounts always in your name.</p></div>
+    </div>
+    <div class="audit-banner reveal" style="margin-bottom:0">
+      <span class="big">₹0</span>
+      <div><h3>Free audit first</h3><p>Services from ₹4,999. Full plans from ₹14,999 setup, then ₹15,000/year subscription. Price agreed in writing before work starts.</p></div>
+      <a class="btn btn-green" href="#pricing">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0" id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>Questions owners ask</h2>
+      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">I am not a tech person. Can I use this?<span class="plus">+</span></button><div class="faq-a"><p>Yes — that is exactly who this is built for. We set everything up for you, explain it in simple language, and stay one call or WhatsApp away.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Do you visit in person?<span class="plus">+</span></button><div class="faq-a"><p>Yes. We start with a personal visit and a free audit. After that, support is on call or WhatsApp, with visits when something needs hands-on work.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How long does setup take?<span class="plus">+</span></button><div class="faq-a"><p>Google profile 2–3 days, WhatsApp system 2–4 days, basic website 5–10 days, full system 14–21 days. Named in writing before we start.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Who owns the accounts?<span class="plus">+</span></button><div class="faq-a"><p>You do. WhatsApp number, Google profile, website and customer data are in your name and stay with you.</p></div></div>
+      </div>
+  </div>
+</section>
+
+
+
+
+<!-- 6b · SAY HI -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal" style="text-align:center">
+      <div class="dots-bg" aria-hidden="true"></div>
+      <div style="position:relative">
+        <svg class="sleepy" style="margin-inline:auto" aria-hidden="true"><use href="#hopper"/></svg>
+        <h2>Say hi. <span class="m">We'll hop over.</span></h2>
+        <p class="sub" style="margin-inline:auto">Tell us what is stuck. We visit, listen, and show you the fix — before you spend anything.</p>
+        <div class="contact-ctas" style="justify-content:center">
+          <a class="btn btn-marigold" href="https://wa.me/919319173442?text=Hi%20Hashopper%2C%20I%20want%20a%20free%20audit%20for%20my%20business." target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-leafline" href="#contact">Book a visit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /home -->
+
+<div class="page" data-page="services">
+<!-- SOUND FAMILIAR -->
+<section style="padding-top:0" id="familiar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Does this sound familiar?</h2>
+      <p>Same business. Same team. Less leakage.</p>
+      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
+    </div>
+    <div class="vs-grid">
+      <div class="vs-card today reveal">
+        <h3>Today</h3>
+        <ul>
+          <li>“Customers can't find us on Google.”</li>
+          <li>Enquiries sit unread while you are busy.</li>
+          <li>Follow-ups depend on memory.</li>
+          <li>Payments pending, listed nowhere.</li>
+        </ul>
+        <svg class="vs-hopper" aria-hidden="true"><use href="#hopper-sleep"/></svg>
+        <span class="hand-note">zzz… enquiry missed</span>
+      </div>
+      <div class="vs-card with reveal">
+        <h3>With Hashopper</h3>
+        <ul>
+          <li>Your name comes up on Google and AI answers.</li>
+          <li>WhatsApp replies in seconds, day or night.</li>
+          <li>Reminders go on their own. Nothing forgotten.</li>
+          <li>One evening report: enquiries, bookings, payments.</li>
+        </ul>
+        <svg class="vs-hopper" aria-hidden="true"><use href="#hopper"/></svg>
+        <span class="hand-note">hop! handled ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICES: three big panels, like the mockup -->
-<section id="services">
+<section id="services-detail">
   <div class="wrap">
     <div class="sec-head center reveal">
       <h2>See what we do</h2>
@@ -428,53 +626,6 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
   </div>
 </section>
 
-<!-- TRUST CARDS -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sticker-grid">
-      <div class="sticker reveal"><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 52 L60 16 L102 52"/><path d="M30 46 V94 H90 V46"/><path d="M50 94 V68 H70 V94"/></svg></div><h3>We visit you</h3><p>We come to your shop or office first. We see how you actually work.</p></div>
-      <div class="sticker reveal"><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 22 H104 V72 H56 L34 94 V72 H16 Z"/><path d="M32 40 H88M32 56 H70"/></svg></div><h3>Plain language</h3><p>No jargon. If we cannot explain it simply, we do not sell it.</p></div>
-      <div class="sticker reveal"><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="14" width="72" height="84" rx="10"/><path d="M40 40 H80M40 58 H80"/><path d="M42 80 L54 90 L80 68" stroke="#C47F0A"/></svg></div><h3>Price agreed first</h3><p>Scope, time and price in writing before work starts. No surprises.</p></div>
-      <div class="sticker reveal"><div class="art"><svg aria-hidden="true"><use href="#hopper"/></svg></div><h3>One person to call</h3><p>Not a call centre. One person who knows your business.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SOUND FAMILIAR -->
-<section style="padding-top:0" id="familiar">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Does this sound familiar?</h2>
-      <p>Same business. Same team. Less leakage.</p>
-      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
-    </div>
-    <div class="vs-grid">
-      <div class="vs-card today reveal">
-        <h3>Today</h3>
-        <ul>
-          <li>“Customers can't find us on Google.”</li>
-          <li>Enquiries sit unread while you are busy.</li>
-          <li>Follow-ups depend on memory.</li>
-          <li>Payments pending, listed nowhere.</li>
-        </ul>
-        <svg class="vs-hopper" aria-hidden="true"><use href="#hopper-sleep"/></svg>
-        <span class="hand-note">zzz… enquiry missed</span>
-      </div>
-      <div class="vs-card with reveal">
-        <h3>With Hashopper</h3>
-        <ul>
-          <li>Your name comes up on Google and AI answers.</li>
-          <li>WhatsApp replies in seconds, day or night.</li>
-          <li>Reminders go on their own. Nothing forgotten.</li>
-          <li>One evening report: enquiries, bookings, payments.</li>
-        </ul>
-        <svg class="vs-hopper" aria-hidden="true"><use href="#hopper"/></svg>
-        <span class="hand-note">hop! handled ✓</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- HOW A CUSTOMER REACHES YOU -->
 <section style="padding-top:0" id="how">
   <div class="wrap">
@@ -488,16 +639,6 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
       <div class="step reveal"><div class="hop-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 C12 21 5 15.5 5 9.5 A7 7 0 0 1 19 9.5 C19 15.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div><span class="n">hop two</span><h3>Finds</h3><p>Your profile, photos, timings, reviews. Correct.</p></div>
       <div class="step reveal"><div class="hop-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></div><span class="n">hop three</span><h3>Messages</h3><p>WhatsApp reply in seconds. Price and next step.</p></div>
       <div class="step reveal"><div class="hop-dot"><svg aria-hidden="true"><use href="#hopper"/></svg></div><span class="n">hop four</span><h3>Buys</h3><p>Booking confirmed. Payment link. Receipt saved.</p></div>
-    </div>
-
-    <div class="sec-head center reveal" style="margin-top:96px">
-      <h2>Three easy steps</h2>
-      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
-    </div>
-    <div class="steps three">
-      <div class="step reveal"><div class="hop-dot"><span class="step-num">1</span></div><h3>We visit</h3><p>Free audit at your place. Score, top leaks, fix plan in 24 hours.</p></div>
-      <div class="step reveal"><div class="hop-dot"><span class="step-num">2</span></div><h3>We set up</h3><p>Google, WhatsApp, website, automation. Staff trained simply.</p></div>
-      <div class="step reveal"><div class="hop-dot"><span class="step-num">3</span></div><h3>We stay</h3><p>Monthly report, support on call and WhatsApp. One person.</p></div>
     </div>
   </div>
 </section>
@@ -515,12 +656,12 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
     <div class="sticker-grid three-col">
       <div class="sticker reveal"><span class="price-tag">₹14,999</span><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><rect x="14" y="18" width="92" height="66" rx="10"/><path d="M14 38 H106"/><circle cx="26" cy="28" r="3" fill="currentColor"/><circle cx="40" cy="28" r="3" fill="currentColor"/><path d="M44 98 H76"/></svg></div><h3>Website</h3><p>Simple, fast, made to bring enquiries. Booking and payment if you need it. 5–10 days.</p></div>
       <div class="sticker reveal"><span class="price-tag">₹4,999</span><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 100 C60 100 26 72 26 44 A34 34 0 0 1 94 44 C94 72 60 100 60 100Z"/><circle cx="60" cy="44" r="13"/></svg></div><h3>Be found on Google</h3><p>Profile, photos, timings, reviews. Customers find you first. 2–3 days.</p></div>
-      <div class="sticker reveal"><span class="price-tag">₹7,999/mo</span><div class="art"><svg aria-hidden="true"><use href="#hopper"/></svg></div><h3>Be the answer</h3><p>AEO and GEO, so Google and AI tools name your business. Movement in 4–8 weeks.</p></div>
+      <div class="sticker reveal"><span class="price-tag">Quoted first</span><div class="art"><svg aria-hidden="true"><use href="#hopper"/></svg></div><h3>Be the answer</h3><p>AEO and GEO, so Google and AI tools name your business. Movement in 4–8 weeks.</p></div>
     </div>
 
     <h3 class="group-title">Social media</h3>
     <div class="sticker-grid three-col">
-      <div class="sticker reveal"><span class="price-tag">₹7,999/mo</span><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="34" y="12" width="52" height="86" rx="14"/><path d="M52 84 H68"/><path d="M50 34 L74 48 L50 62 Z" fill="#F5A623" stroke="#0B3D2C"/></svg></div><h3>Posts and reels</h3><p>8 posts a month, planned with you. Real offers, real photos.</p></div>
+      <div class="sticker reveal"><span class="price-tag">Quoted first</span><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="34" y="12" width="52" height="86" rx="14"/><path d="M52 84 H68"/><path d="M50 34 L74 48 L50 62 Z" fill="#F5A623" stroke="#0B3D2C"/></svg></div><h3>Posts and reels</h3><p>8 posts a month, planned with you. Real offers, real photos.</p></div>
       <div class="sticker reveal"><span class="price-tag">₹5,999</span><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 78 L84 30 V86 L20 60 Z"/><path d="M34 66 V92 H52 V72"/><path d="M94 44 Q104 58 94 72" stroke="#C47F0A"/></svg></div><h3>Reach new people</h3><p>Instagram and Facebook ads in your area. You approve the budget first.</p></div>
       <div class="sticker reveal"><span class="price-tag">₹5,999</span><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><circle cx="60" cy="46" r="30"/><circle cx="60" cy="46" r="17"/><circle cx="60" cy="46" r="5" fill="#F5A623"/><path d="M60 76 V98"/></svg></div><h3>Social setup</h3><p>Profiles cleaned, linked to WhatsApp, ready to post. 3–5 days.</p></div>
     </div>
@@ -539,7 +680,7 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
   <div class="wrap">
     <div class="sec-head center reveal">
       <h2>Clear price. Clear time.</h2>
-      <p>Setup and monthly support, quoted separately. In writing.</p>
+      <p>Setup price agreed first, in writing. Then one yearly subscription: ₹15,000.</p>
       <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
     </div>
     <div class="audit-banner reveal">
@@ -551,21 +692,21 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
       <article class="plan reveal">
         <p class="tag">Get found, reply fast</p><h3>Start</h3>
         <p>Google profile, WhatsApp system and the basic enquiry flow.</p>
-        <p class="amount">₹14,999</p><p class="per">one-time setup · then ₹4,999/month</p>
-        <ul><li>Google profile setup</li><li>WhatsApp catalogue, quick replies, labels</li><li>Every enquiry in one list</li><li>Follow-up and payment reminders</li><li>Staff training, 1 session</li><li>Monthly owner report</li></ul>
+        <p class="amount">₹14,999</p><p class="per">one-time setup · then ₹15,000/year subscription</p>
+        <ul><li>Google profile setup</li><li>WhatsApp catalogue, quick replies, labels</li><li>Every enquiry in one list</li><li>Follow-up and payment reminders</li><li>Support on call and WhatsApp</li><li>Monthly owner report</li></ul>
         <a class="btn btn-marigold" href="https://wa.me/919319173442?text=Hi%20Hashopper%2C%20I%20want%20the%20Start%20plan%20for%20my%20business." target="_blank" rel="noopener">Get a quote</a>
       </article>
       <article class="plan featured reveal">
         <p class="tag">Recommended for most businesses</p><h3>Flow</h3>
         <p>Everything in Start, plus website, social media and automation.</p>
-        <p class="amount">₹24,999</p><p class="per">one-time setup · then ₹9,999/month</p>
-        <ul><li>Everything in Start</li><li>Basic business website</li><li>Social setup + 8 posts/month</li><li>Booking and payment flow</li><li>Staff training, 2 sessions</li><li>Weekly check + monthly report</li></ul>
+        <p class="amount">₹24,999</p><p class="per">one-time setup · then ₹15,000/year subscription</p>
+        <ul><li>Everything in Start</li><li>Basic business website</li><li>Social setup + 8 posts/month</li><li>Booking and payment flow</li><li>Google and AI answers kept updated</li><li>Weekly check + monthly report</li></ul>
         <a class="btn btn-marigold" href="https://wa.me/919319173442?text=Hi%20Hashopper%2C%20I%20want%20the%20Flow%20plan%20for%20my%20business." target="_blank" rel="noopener">Get a quote</a>
       </article>
       <article class="plan reveal">
-        <p class="tag">Handled, every month</p><h3>Run</h3>
+        <p class="tag">Handled all year</p><h3>Run</h3>
         <p>Everything in Flow, plus more content, ads and priority support.</p>
-        <p class="amount">₹39,999</p><p class="per">one-time setup · then ₹16,999/month</p>
+        <p class="amount">₹39,999</p><p class="per">one-time setup · then ₹15,000/year subscription</p>
         <ul><li>Everything in Flow</li><li>16 posts / reels support monthly</li><li>Ads setup and management</li><li>Owner dashboard</li><li>Priority support, fixed hours</li><li>Monthly visit / call review</li></ul>
         <a class="btn btn-marigold" href="https://wa.me/919319173442?text=Hi%20Hashopper%2C%20I%20want%20the%20Run%20plan%20for%20my%20business." target="_blank" rel="noopener">Get a quote</a>
       </article>
@@ -574,8 +715,13 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
   </div>
 </section>
 
+<section style="padding-top:0"><div class="wrap"><div class="faq"><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">What results are realistic?<span class="plus">+</span></button><div class="faq-a"><p>Enquiries answered and reminders running in week 1. Stronger Google profile in 2–4 weeks. SEO movement in 8–12 weeks. Anyone promising faster is guessing with your money.</p></div></div></div></div></section>
+
+</div><!-- /services -->
+
+<div class="page" data-page="work">
 <!-- WORK: Brandity -->
-<section style="padding-top:0" id="work">
+<section style="padding-top:0" id="work-detail">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Brandity: we use it ourselves</h2>
@@ -612,8 +758,31 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
   </div>
 </section>
 
+
+<!-- SAY HI -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal" style="text-align:center">
+      <div class="dots-bg" aria-hidden="true"></div>
+      <div style="position:relative">
+        <svg class="sleepy" style="margin-inline:auto" aria-hidden="true"><use href="#hopper"/></svg>
+        <h2>Say hi. <span class="m">We'll hop over.</span></h2>
+        <p class="sub" style="margin-inline:auto">Tell us what is stuck. We visit, listen, and show you the fix — before you spend anything.</p>
+        <div class="contact-ctas" style="justify-content:center">
+          <a class="btn btn-marigold" href="https://wa.me/919319173442?text=Hi%20Hashopper%2C%20I%20want%20a%20free%20audit%20for%20my%20business." target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-leafline" href="#contact">Book a visit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</div><!-- /work -->
+
+<div class="page" data-page="about">
 <!-- ABOUT -->
-<section style="padding-top:0" id="about">
+<section style="padding-top:0" id="about-detail">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Tech people who actually show up</h2>
@@ -622,7 +791,7 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
     </div>
     <div class="sticker-grid three-col" style="margin-bottom:34px">
       <div class="sticker reveal"><h3>Nearby</h3><p>Delhi NCR and Chennai. We visit in person, not just on Zoom.</p></div>
-      <div class="sticker reveal"><h3>Plain</h3><p>Simple words, one-page instructions, training for your staff.</p></div>
+      <div class="sticker reveal"><h3>Plain</h3><p>Simple words and one-page instructions you can actually follow.</p></div>
       <div class="sticker reveal"><h3>Honest</h3><p>Price first, timelines in writing, accounts always in your name.</p></div>
     </div>
     <div class="about-grid">
@@ -650,25 +819,23 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
   </div>
 </section>
 
-<!-- FAQ -->
-<section style="padding-top:0" id="faq">
+<!-- TRUST CARDS -->
+<section style="padding-top:0" id="how-we-work"><div class="wrap"><div class="sec-head reveal"><h2>How we work with you</h2><svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg></div></div>
   <div class="wrap">
-    <div class="sec-head center reveal">
-      <h2>Questions owners ask</h2>
-      <svg class="squig-under" aria-hidden="true"><use href="#doodle-squig"/></svg>
-    </div>
-    <div class="faq">
-      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">I am not a tech person. Can I use this?<span class="plus">+</span></button><div class="faq-a"><p>Yes — that is exactly who this is built for. We set everything up, train you and your team in simple language, and stay one call or WhatsApp away.</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Do you visit in person?<span class="plus">+</span></button><div class="faq-a"><p>Yes. We start with a personal visit and a free audit. After that, support is on call or WhatsApp, with visits when something needs hands-on work.</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How long does setup take?<span class="plus">+</span></button><div class="faq-a"><p>Google profile 2–3 days, WhatsApp system 2–4 days, basic website 5–10 days, full system 14–21 days. Named in writing before we start.</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Who owns the accounts?<span class="plus">+</span></button><div class="faq-a"><p>You do. WhatsApp number, Google profile, website and customer data are in your name and stay with you.</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">What results are realistic?<span class="plus">+</span></button><div class="faq-a"><p>Enquiries answered and reminders running in week 1. Stronger Google profile in 2–4 weeks. SEO movement in 8–12 weeks. Anyone promising faster is guessing with your money.</p></div></div>
+    <div class="sticker-grid">
+      <div class="sticker reveal"><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 52 L60 16 L102 52"/><path d="M30 46 V94 H90 V46"/><path d="M50 94 V68 H70 V94"/></svg></div><h3>We visit you</h3><p>We come to your shop or office first. We see how you actually work.</p></div>
+      <div class="sticker reveal"><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 22 H104 V72 H56 L34 94 V72 H16 Z"/><path d="M32 40 H88M32 56 H70"/></svg></div><h3>Plain language</h3><p>No jargon. If we cannot explain it simply, we do not sell it.</p></div>
+      <div class="sticker reveal"><div class="art"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="14" width="72" height="84" rx="10"/><path d="M40 40 H80M40 58 H80"/><path d="M42 80 L54 90 L80 68" stroke="#C47F0A"/></svg></div><h3>Price agreed first</h3><p>Scope, time and price in writing before work starts. No surprises.</p></div>
+      <div class="sticker reveal"><div class="art"><svg aria-hidden="true"><use href="#hopper"/></svg></div><h3>One person to call</h3><p>Not a call centre. One person who knows your business.</p></div>
     </div>
   </div>
 </section>
 
+</div><!-- /about -->
+
+<div class="page" data-page="contact">
 <!-- CONTACT -->
-<section style="padding-top:0" id="contact">
+<section style="padding-top:0" id="contact-detail">
   <div class="wrap">
     <div class="contact reveal">
       <div class="dots-bg" aria-hidden="true"></div>
@@ -711,23 +878,24 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
     </div>
   </div>
 </section>
+</div><!-- /contact -->
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#top" aria-label="Hashopper home"><svg aria-hidden="true"><use href="#hopper"/></svg><span class="wm">ashopper</span></a>
+        <a class="brand" href="#home" aria-label="Hashopper home"><svg aria-hidden="true"><use href="#hopper"/></svg><span class="wm">ashopper</span></a>
         <p>We run your tech. You run your business. Websites, WhatsApp, Google, social and automation for Indian owners.</p>
       </div>
       <div>
         <h4>Explore</h4>
         <ul class="foot-links">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#services" data-nav="services">Services</a></li>
+          <li><a href="#work" data-nav="work">Work</a></li>
+          <li><a href="#about" data-nav="about">About</a></li>
           <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -806,6 +974,37 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
 @media(max-width:640px){.sticker-grid.three-col{grid-template-columns:1fr}}
 </style>
 
+
+<style>
+/* ---- Page structure: short home, detail on inner pages ---- */
+.page{display:none}
+.page.active{display:block}
+.page-hero{display:none;position:relative;text-align:center;padding:44px 0 8px}
+.page-hero h1{color:var(--paper);font-size:clamp(2.1rem,5.4vw,3.6rem);margin:0 auto 14px;max-width:20em}
+.page-hero p{color:rgba(217,237,184,.92);font-size:1.22rem;max-width:34rem;margin-inline:auto}
+body[data-page="services"] .page-hero[data-hero="services"],
+body[data-page="work"] .page-hero[data-hero="work"],
+body[data-page="about"] .page-hero[data-hero="about"],
+body[data-page="contact"] .page-hero[data-hero="contact"]{display:block}
+body:not([data-page="home"]) .hero-main{display:none}
+body:not([data-page="home"]) .hero{padding-bottom:64px}
+body:not([data-page="home"]) .hero-say,body:not([data-page="home"]) .doodle{display:none}
+body[data-page="home"] .nav-links a[data-nav="home"],
+body[data-page="services"] .nav-links a[data-nav="services"],
+body[data-page="work"] .nav-links a[data-nav="work"],
+body[data-page="about"] .nav-links a[data-nav="about"],
+body[data-page="contact"] .nav-links a[data-nav="contact"]{color:var(--marigold);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.trust-strip{list-style:none;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 0;padding:0}
+.trust-strip li{border:3px solid rgba(217,237,184,.75);border-radius:999px;padding:8px 20px;font-weight:700;color:var(--leaf)}
+.trust-strip li::before{content:"✓ ";color:var(--marigold)}
+.problem{display:block;text-decoration:none;color:inherit}
+.problem .go{display:inline-block;margin-top:16px;font-weight:700;color:#C47F0A}
+.problem:hover .go{color:var(--green)}
+section{padding:88px 0}
+.page>section:first-of-type{padding-top:76px !important}
+@media(max-width:640px){section{padding:64px 0}.trust-strip li{padding:7px 15px;font-size:.98rem}}
+</style>
+
 <script>
 (function(){
   var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
@@ -816,6 +1015,29 @@ footer h4{font-family:"Zilla Slab",serif;color:var(--marigold);font-size:1.15rem
   navLinks.addEventListener('click',function(e){
     if(e.target.closest('a')){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}
   });
+
+
+  /* ---- Pages: Home / Services / Work / About / Contact ---- */
+  var PAGES={home:1,services:1,work:1,about:1,contact:1};
+  var ANCHOR_PAGE={pricing:'services',pick:'services',familiar:'services',how:'services',
+    problems:'home',proof:'home',steps:'home',why:'home',faq:'home','how-we-work':'about'};
+  function route(){
+    var hash=(location.hash||'#home').replace('#','')||'home';
+    if(hash==='top')hash='home';
+    var page=PAGES[hash]?hash:(ANCHOR_PAGE[hash]||'home');
+    document.body.setAttribute('data-page',page);
+    document.querySelectorAll('.page').forEach(function(el){
+      el.classList.toggle('active',el.getAttribute('data-page')===page);
+    });
+    var titles={home:'Hashopper — We run your tech. You run your business.',
+      services:'Services — Hashopper',work:'Work — Hashopper',
+      about:'About — Hashopper',contact:'Contact — Hashopper'};
+    document.title=titles[page];
+    if(PAGES[hash]||hash==='home'){window.scrollTo({top:0,behavior:'instant'});}
+    else{var t=document.getElementById(hash);if(t){t.scrollIntoView();}}
+  }
+  window.addEventListener('hashchange',route);
+  route();
 
   document.querySelectorAll('.faq-item').forEach(function(item){
     var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
