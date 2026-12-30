@@ -1106,6 +1106,192 @@ footer h4{font-size:1rem;margin-bottom:12px}
 @media(max-width:980px){.steps.five{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.steps.five{grid-template-columns:1fr}.svc.lead h3{font-size:1.55rem}.secondary-box{padding:18px 20px}}
 </style>
+<style>
+/* Scale up a touch: laptop ~70% of original (was ~half), mobile slightly bigger */
+@media(min-width:981px){
+  html{scroll-padding-top:60px}
+  body{font-size:1rem;line-height:1.55}
+  .wrap{width:min(1060px,100% - 52px)}
+  .btn{min-height:48px;padding:11px 24px;font-size:1rem;border-width:2.5px}
+  .brand{min-height:46px}
+  .brand img{height:35px}
+  footer .brand img{height:42px}
+  .logo-hopper-img{height:76px}
+  .nav{gap:22px;padding:15px 0}
+  .nav-links{gap:20px}
+  .nav-links a{font-size:.97rem;padding:10px 2px;min-height:46px}
+  .nav .btn{min-height:46px;padding:9px 20px;font-size:.97rem}
+  .hero-main{padding:16px 0 44px;gap:46px;grid-template-columns:1.05fr .85fr}
+  .hero-logo{width:215px;margin-bottom:14px}
+  .hero-kicker{font-size:.78rem;margin-bottom:13px}
+  .hero h1{font-size:clamp(2.5rem,4.4vw,3.35rem);margin-bottom:15px}
+  .hero .lede{font-size:clamp(1.3rem,2.1vw,1.62rem)}
+  .hero-sub{margin-top:11px;font-size:1.02rem;max-width:30rem}
+  .hero-ctas{gap:13px;margin-top:25px}
+  .hero-trust-line{margin-top:15px;font-size:.93rem}
+  .hero-art img,.art-card img,.case img{border-radius:20px;border-width:3px}
+  .hero-art img{box-shadow:10px 12px 0 rgba(245,166,35,.85)}
+  .hero-badge{font-size:1.18rem;padding:4px 14px 7px;bottom:17px;left:-13px}
+  .hero-say{font-size:1.18rem}
+  body:not([data-page="home"]) .hero{padding-bottom:52px}
+  .page-hero{padding:34px 0 6px}
+  .page-hero h1,.page-hero .page-title{font-size:clamp(2.1rem,4.4vw,3.1rem)}
+  .page-hero p{font-size:1.12rem}
+  .trust-strip li{padding:7px 17px;font-size:.97rem}
+  .ticker{padding:8px 0;border-block-width:3px}
+  .ticker-track{font-size:1.15rem;gap:20px}
+  section,.big-sec{padding:52px 0}
+  .page>section:first-of-type{padding-top:46px !important}
+  .eyebrow{font-size:.78rem;margin-bottom:11px}
+  .mega{font-size:clamp(2.4rem,4.4vw,3.4rem);margin-bottom:27px}
+  .sec-head{margin-bottom:30px}
+  .sec-head h2{font-size:2.35rem;margin-bottom:11px}
+  .sec-head p{font-size:1.03rem}
+  .problem-grid,.brand-cards{gap:18px}
+  .problem-card{border-radius:20px;padding:21px;border-width:2.5px}
+  .problem-card .q{font-size:1.35rem}
+  .problem-card h3{font-size:1.28rem;margin:7px 0 8px}
+  .problem-card p{font-size:.97rem}
+  .steps{gap:18px}
+  .steps::before{top:33px}
+  .journey .step{border-radius:20px;padding:21px 18px;border-width:2.5px}
+  .step .hop-dot,.journey .hop-dot{width:66px;height:66px;margin-bottom:13px;border-width:2.5px}
+  .step .hop-dot svg{height:40px;width:40px}
+  .step-num,.journey .step-num{font-size:1.65rem}
+  .step .n{font-size:1.15rem}
+  .step h3,.journey .step h3{font-size:1.3rem;margin:2px 0 7px}
+  .step p,.journey .step p{font-size:.97rem}
+  .you-do{font-size:.93rem}
+  .svc-intro{font-size:1.08rem;margin:-8px 0 30px}
+  .img-strip{gap:18px;margin-bottom:32px}
+  .img-strip img{border-radius:18px;border-width:2.5px;box-shadow:7px 9px 0 rgba(15,62,46,.85)}
+  .img-strip figcaption{padding-top:13px}
+  .img-strip figcaption b{font-size:1.25rem}
+  .img-strip figcaption span{font-size:.97rem}
+  .svc-grid{gap:16px}
+  .svc{border-radius:19px;padding:21px 23px;grid-template-columns:44px 1fr;gap:14px;border-width:2.5px}
+  .svc .no{width:44px;height:44px;border-width:2.5px;font-size:1.15rem}
+  .svc h3{font-size:1.35rem;margin-bottom:6px}
+  .svc.lead h3{font-size:2.1rem}
+  .svc p{font-size:.98rem}
+  .svc-price{margin-top:12px;padding:4px 15px;border-width:2.5px;font-size:.96rem}
+  .secondary-box{padding:24px 28px}
+  .secondary-box h3{font-size:1.4rem}
+  .ask-note,.care-note,.rows-note{font-size:1rem}
+  .work-grid{gap:32px}
+  .group-title{font-size:1.4rem;margin:32px 0 18px}
+  .tick-list{gap:11px;font-size:1rem}
+  .buyer-path{gap:8px;font-size:.96rem}
+  .buyer-path span{padding:6px 14px;border-width:2.5px}
+  .result-box{border-radius:19px;padding:21px 23px;margin-top:21px;border-width:2.5px}
+  .result-box h3{font-size:1.35rem}
+  .result-box p{font-size:1rem}
+  .promise{border-radius:20px;border-width:2.5px}
+  .promise-head{font-size:1.12rem}
+  .promise-head span,.promise-row span{padding:13px 19px}
+  .promise-row{font-size:.98rem}
+  .own-line{font-size:1.3rem;margin-top:25px}
+  .brand-cards{margin-top:32px}
+  .sticker{border-radius:20px;padding:21px;border-width:2.5px}
+  .sticker .art{height:72px;margin-bottom:12px}
+  .sticker h3{font-size:1.28rem}
+  .sticker p{font-size:.97rem}
+  .market{border-width:2.5px;border-radius:22px;padding:24px 26px;margin-bottom:32px}
+  .market h3{font-size:1.45rem}
+  .market>p{font-size:1.02rem;margin-bottom:16px}
+  .market-row{padding:11px 0;font-size:1rem}
+  .market-note{font-size:.96rem;margin-top:15px}
+  .path-grid{gap:18px;margin-bottom:34px}
+  .path-card{border-width:2.5px;border-radius:20px;padding:21px}
+  .path-card h3{font-size:1.32rem}
+  .path-card p{font-size:.98rem}
+  .path-card .amt{font-size:1.28rem}
+  .challenge{border-width:2.5px;border-radius:19px;padding:20px 22px;margin-bottom:22px}
+  .challenge h3{font-size:1.3rem}
+  .proof-cap{font-size:1.02rem}
+  .route-grid{gap:18px;margin-bottom:32px}
+  .route{border-radius:20px;padding:24px;border-width:2.5px}
+  .route h3{font-size:1.42rem}
+  .route .amt{font-size:1.62rem;margin:11px 0 3px}
+  .route p{font-size:1rem}
+  .price-grid{gap:18px}
+  .plan{border-radius:20px;padding:24px 21px;border-width:2.5px}
+  .plan .tag{font-size:.93rem}
+  .plan h3{font-size:1.48rem}
+  .plan>p{font-size:.97rem}
+  .plan .amount{font-size:1.72rem;margin:15px 0 2px}
+  .price-grid.four .plan{padding:21px 18px}
+  .price-grid.four .amount{font-size:1.55rem}
+  .plan .per{font-size:.97rem}
+  .plan ul{gap:8px;font-size:.97rem;margin:13px 0 19px}
+  .growth-banner{border-radius:20px;padding:24px;margin-bottom:19px;border-width:2.5px;gap:24px}
+  .growth-banner h3{font-size:1.48rem}
+  .growth-banner p{font-size:1rem}
+  .growth-banner .amt{font-size:2rem}
+  .addon-grid{border-radius:20px;padding:9px 24px;gap:0 36px;border-width:2.5px}
+  .addon{padding:11px 0;font-size:1rem}
+  .terms{margin-top:19px;font-size:.96rem}
+  .faq{max-width:720px;gap:12px}
+  .faq-item{border-radius:17px;border-width:2.5px}
+  .faq-q{padding:16px 20px;font-size:1.1rem;min-height:54px}
+  .faq-q .plus{width:31px;height:31px;border-width:2.5px}
+  .faq-a p{padding:0 20px 18px;font-size:1rem}
+  .contact{border-radius:26px;padding:42px}
+  .contact-grid{gap:38px}
+  .contact h2{font-size:2.35rem;margin-bottom:12px}
+  .contact .sub{font-size:1.05rem;margin-bottom:22px}
+  .contact-points{margin-top:22px;gap:9px;font-size:1rem}
+  .lead-form{border-radius:20px;padding:24px}
+  .lead-form h3{font-size:1.35rem}
+  .lead-form .form-sub{font-size:1rem;margin-bottom:16px}
+  .lead-form label{margin-bottom:12px;font-size:1rem}
+  .lead-form input,.lead-form select{padding:11px 13px;font-size:1rem;border-width:2.5px;border-radius:11px;min-height:50px}
+  .form-note{font-size:.9rem}
+  footer{margin-top:52px;padding:38px 0 29px}
+  .foot-grid{gap:32px;margin-bottom:30px}
+  .foot-brand p{font-size:1rem}
+  footer h4{font-size:1.05rem;margin-bottom:11px}
+  .foot-links a{min-height:42px;padding:5px 0;font-size:1rem}
+  .foot-links span{font-size:1rem}
+  .foot-bar{padding-top:16px;font-size:.92rem}
+  .legal-line{font-size:.87rem}
+  .quote-pill a{padding:11px 20px;font-size:.97rem}
+}
+@media(min-width:641px) and (max-width:980px){
+  body{font-size:1.02rem}
+  .hero h1{font-size:2.75rem}
+  .mega{font-size:2.9rem}
+}
+@media(max-width:640px){
+  body{font-size:1.02rem;line-height:1.58}
+  section{padding:50px 0}
+  .page>section:first-of-type{padding-top:44px !important}
+  .wrap{width:calc(100% - 30px)}
+  .nav{padding:14px 0}
+  .brand img{height:36px}
+  footer .brand img{height:42px}
+  .hero-main{padding:12px 0 38px;gap:23px}
+  .hero-logo{width:min(188px,60vw);margin-bottom:14px}
+  .hero h1{font-size:2.14rem;margin-bottom:13px}
+  .hero .lede{font-size:1.22rem}
+  .hero-ctas{margin-top:21px}
+  .hero-trust-line{font-size:.94rem}
+  .hero-art img{height:188px}
+  .ticker-track{font-size:1.04rem}
+  .mega{font-size:2.24rem;margin-bottom:25px}
+  .sec-head h2{font-size:1.86rem}
+  .sec-head p{font-size:1.05rem}
+  .problem-card p,.svc p,.sticker p,.step p,.journey .step p{font-size:1rem}
+  .problem-card h3,.svc h3,.sticker h3{font-size:1.32rem}
+  .svc.lead h3{font-size:1.68rem}
+  .btn{font-size:1.03rem;min-height:52px}
+  .mobile-bar .btn{min-height:56px;font-size:1.03rem}
+  .faq-q{font-size:1.12rem}
+  .faq-a p{font-size:1.02rem}
+  .plan>p,.plan ul,.addon,.terms{font-size:1rem}
+  .plan .amount{font-size:1.85rem}
+}
+</style>
 </head>
 
 <body data-page="home">
