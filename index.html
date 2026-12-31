@@ -325,7 +325,7 @@
     .formula{grid-template-columns:repeat(3,1fr)}
     .formula div:nth-child(4){border-left:0}
     .formula div:nth-child(n+4){border-top:2px dashed var(--g300)}
-    .topbar span:nth-child(n+4){display:none}
+    .topbar{display:none}
     .ticks{grid-template-columns:1fr}
     .btn-row .btn{flex:1 1 100%}
     .cta-band{padding:30px 22px}
@@ -347,6 +347,86 @@
   }
   @media(max-width:420px){.grid.c5,.grid.c4{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+  /* ---------- review toolbar / annotation / grid / preview ---------- */
+  .toolbar{border-top:2px dashed var(--g300);background:#fff}
+  .toolbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:9px;padding-bottom:9px}
+  .toolbar .tb-label{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g700);margin-right:2px}
+  .tool-btn{min-height:48px;padding:8px 16px;border:2px solid #000;border-radius:999px;background:#fff;font-weight:800;font-size:.92rem}
+  .tool-btn[aria-pressed="true"]{background:#000;color:#fff}
+  .anno{display:none;border:3px dashed #000;border-radius:12px;background:repeating-linear-gradient(45deg,#fff,#fff 14px,var(--g50) 14px,var(--g50) 28px);padding:18px 20px;margin:0 0 26px}
+  body.annotate .anno{display:block}
+  .anno h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .anno dl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0}
+  .anno dt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g700)}
+  .anno dd{margin:4px 0 0;font-weight:700;font-size:.95rem}
+  body:not(.annotate) .formula{display:none}
+  .why-strip{display:none}
+  .cta-band .why-strip,#page-why .why-strip{display:flex}
+  #grid-overlay{display:none;position:fixed;inset:0;z-index:40;pointer-events:none}
+  body.show-grid #grid-overlay{display:block}
+  #grid-overlay .cols{max-width:1220px;height:100%;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+  #grid-overlay .cols i{background:rgba(0,0,0,.055);border-left:1px dashed var(--g500);border-right:1px dashed var(--g500)}
+  body.preview-mobile #grid-overlay .cols{max-width:430px}
+  .progress-rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;display:none;flex-direction:column;gap:10px}
+  .progress-rail.on{display:flex}
+  .progress-rail button{width:48px;height:48px;border:2px solid #000;border-radius:50%;background:#fff;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;font-weight:700;padding:0}
+  .progress-rail button[aria-current="true"]{background:#000;color:#fff}
+  .pathway{display:flex;flex-direction:column;gap:10px}
+  .pathway .pw-list{display:none;border-top:2px dashed var(--g300);padding-top:12px}
+  .pathway.open .pw-list{display:block}
+  .pw-item{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;font-weight:700;padding:13px 4px;border-bottom:1px dashed var(--g300);min-height:52px}
+  .pw-item:last-child{border-bottom:0}
+  .pw-item small{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;white-space:nowrap}
+  .pw-item .onreq{font-family:ui-monospace,Menlo,monospace;font-size:.7rem;border:2px dashed var(--g500);border-radius:999px;padding:2px 8px;color:var(--g700)}
+  .hero-timeline{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .hero-timeline span{border:2px solid #000;border-radius:999px;padding:8px 15px;font-weight:800;font-size:.92rem;background:var(--g50)}
+  .cta-tertiary{margin-top:14px;font-weight:800}
+  .cta-tertiary button{background:none;border:0;padding:10px 4px;font-weight:900;text-decoration:underline;text-underline-offset:5px;min-height:48px}
+  .flow-map{display:grid;gap:0}
+  .flow-node{border:2px solid #000;border-radius:12px;padding:16px 18px;background:#fff;font-weight:700}
+  .flow-node b{display:block;font-size:1.05rem}
+  .flow-node small{color:var(--g700);font-weight:600}
+  .flow-node.dark{background:#000;color:#fff}.flow-node.dark small{color:var(--g200)}
+  .flow-arrow{text-align:center;font-size:1.4rem;font-weight:900;line-height:1.6}
+  .flow-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .flow-3 a{text-decoration:none}
+  .more-fields{display:none}
+  .more-fields.on{display:block}
+  .compare-plans{border:2px solid #000;border-radius:14px;overflow:hidden;margin-top:30px}
+  .compare-plans .row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr}
+  .compare-plans .row>div{padding:15px 18px;font-weight:700}
+  .compare-plans .row.head>div{background:#000;color:#fff}
+  .compare-plans .row+.row{border-top:2px dashed var(--g300)}
+  .compare-plans .row>div+div{border-left:2px solid #000}
+  .spec-list{display:grid;gap:12px;font-weight:700}
+  .spec-list div{border:2px dashed var(--g500);border-radius:10px;padding:14px 16px;background:var(--g50)}
+  .spec-list b{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+  @media(max-width:1020px){.anno dl{grid-template-columns:repeat(2,1fr)}.progress-rail{display:none!important}}
+  @media(max-width:640px){.toolbar .tb-label{display:none}.tool-btn{padding:8px 13px;font-size:.88rem}.toolbar .wrap{gap:7px}.anno dl{grid-template-columns:1fr}.flow-3{grid-template-columns:1fr}
+    .compare-plans .row{grid-template-columns:1fr}.compare-plans .row.head{display:none}
+    .compare-plans .row>div+div{border-left:0;border-top:2px dashed var(--g300)}}
+  /* mobile preview frame */
+  body.preview-mobile{background:var(--g200)}
+  body.preview-mobile .topbar,body.preview-mobile .progress-rail{display:none!important}
+  body.preview-mobile header,body.preview-mobile main,body.preview-mobile footer{max-width:430px;margin:0 auto;background:#fff;box-shadow:0 0 0 3px #000}
+  body.preview-mobile .nav-links,body.preview-mobile .nav .btn{display:none}
+  body.preview-mobile .burger{display:block}
+  body.preview-mobile .hero-grid,body.preview-mobile .grid.c2,body.preview-mobile .grid.c3,
+  body.preview-mobile .grid.c4,body.preview-mobile .grid.c5{grid-template-columns:1fr}
+  body.preview-mobile .check-grid,body.preview-mobile .ticks,body.preview-mobile .foot-grid{grid-template-columns:1fr}
+  body.preview-mobile .btn-row .btn{flex:1 1 100%}
+  body.preview-mobile .formula{grid-template-columns:repeat(3,1fr)}
+  body.preview-mobile .flow{grid-template-columns:1fr}
+  body.preview-mobile .flow .arrow{justify-content:center;transform:rotate(90deg)}
+  body.preview-mobile .steps{grid-template-columns:repeat(2,1fr)}
+  body.preview-mobile .compare .row,body.preview-mobile .compare-plans .row{grid-template-columns:1fr}
+  body.preview-mobile .compare .row.head,body.preview-mobile .compare-plans .row.head{display:none}
+  body.preview-mobile .anno dl{grid-template-columns:1fr}
+  body.preview-mobile .flow-3{grid-template-columns:1fr}
+  body.preview-mobile .wa-fab{display:none}
+  body.preview-mobile .sticky-bar{display:grid;grid-template-columns:1.2fr 1fr 1fr;position:fixed;left:50%;transform:translateX(-50%);width:min(430px,100%);bottom:0;z-index:60;background:#fff;border-top:3px solid #000;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  body.preview-mobile{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   @media print{.sticky-bar,.wa-fab,.burger{display:none}body{padding-bottom:0}}
 </style>
 </head>
@@ -355,36 +435,42 @@
 <header>
   <div class="topbar" aria-label="Why Hashopper">
     <div class="wrap">
-      <span>Dedicated team + manager</span><span>No one-person risk</span><span>Done-for-you</span>
-      <span>Price first</span><span>Accounts yours</span><span>Nearby visit</span><span>Security &amp; backup</span>
+      <span>Dedicated team + manager</span><span>Price first</span><span>Accounts yours</span>
     </div>
   </div>
   <div class="wrap nav">
     <a class="logo" href="#/home" aria-label="Hashopper home"><span class="mark">H</span>HASHOPPER</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#/services" data-nav="services">Services</a>
-      <a href="#/audit" data-nav="audit">Free Audit</a>
-      <a href="#/why" data-nav="why">Why Us</a>
-      <a href="#/pricing" data-nav="pricing">Pricing</a>
       <a href="#/work" data-nav="work">Work</a>
-      <a href="#/inspo" data-nav="inspo">Design Inspo</a>
+      <a href="#/pricing" data-nav="pricing">Pricing</a>
       <a href="#/faq" data-nav="faq">FAQ</a>
       <a href="#/contact" data-nav="contact">Contact</a>
     </nav>
-    <button class="btn" type="button" data-action="call">☎ Call</button>
     <a class="btn solid" href="#/audit">Free Audit →</a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+  </div>
+  <div class="toolbar" role="group" aria-label="Wireframe review tools">
+    <div class="wrap">
+      <span class="tb-label">Wireframe</span>
+      <button class="tool-btn" type="button" id="tool-annotate" aria-pressed="false">Annotate</button>
+      <button class="tool-btn" type="button" id="tool-grid" aria-pressed="false" aria-label="Toggle 12-column grid">Grid</button>
+      <button class="tool-btn" type="button" id="tool-preview" aria-pressed="false" aria-label="Toggle desktop or mobile preview">Preview: Desktop</button>
+      <button class="tool-btn" type="button" id="tool-flow">Flow</button>
+      <button class="tool-btn" type="button" id="tool-specs">Specs</button>
+    </div>
   </div>
   <nav class="drawer" id="drawer" aria-label="Mobile menu">
     <a href="#/home" data-nav="home">Home <span>→</span></a>
     <a href="#/services" data-nav="services">Services <span>→</span></a>
-    <a href="#/audit" data-nav="audit">Free Audit <span>→</span></a>
-    <a href="#/why" data-nav="why">Why Us <span>→</span></a>
-    <a href="#/pricing" data-nav="pricing">Pricing <span>→</span></a>
     <a href="#/work" data-nav="work">Work — Brandity <span>→</span></a>
-    <a href="#/inspo" data-nav="inspo">Design Inspo <span>→</span></a>
+    <a href="#/pricing" data-nav="pricing">Pricing <span>→</span></a>
     <a href="#/faq" data-nav="faq">FAQ <span>→</span></a>
     <a href="#/contact" data-nav="contact">Contact <span>→</span></a>
+    <p class="mono" style="font-size:.74rem;font-weight:700;letter-spacing:.12em;margin:16px 6px 2px">MORE</p>
+    <a href="#/audit" data-nav="audit">Free Audit <span>→</span></a>
+    <a href="#/why" data-nav="why">Why Us <span>→</span></a>
+    <a href="#/inspo" data-nav="inspo">Design Inspo <span>→</span></a>
     <a class="btn solid block" href="#/audit">Get Free Audit →</a>
     <button class="btn block" type="button" data-action="whatsapp">WhatsApp Us</button>
   </nav>
@@ -394,11 +480,11 @@
 
 <!-- ================= HOME ================= -->
 <div class="page" id="page-home">
-  <section class="hero">
+  <section class="hero" id="sec-hero" data-anno="hero" data-progress="Hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="tag solid">01 · Hero</span>
+          <span class="tag solid">01 · Hero — tagline → CTA → timeline → trust</span>
           <h1><span class="hl">[Eye-catching tagline]</span><br>[Second line — big text]</h1>
           <p class="sub">[Sub-headline — 2 lines. Website + handling, done-for-you. Simple words, no jargon.]</p>
           <div class="ticks">
@@ -408,10 +494,14 @@
             <span>Price agreed first</span>
           </div>
           <div class="btn-row">
-            <a class="btn solid" href="#/audit">Get Free Audit →</a>
-            <a class="btn" href="#/contact">Book Planning Call</a>
+            <a class="btn solid" href="#/audit">1 · Get Free Audit →</a>
+            <a class="btn" href="#/contact">2 · Book Planning Call</a>
           </div>
-          <p class="price-cue">[Price cue: from ₹X] · [Reply within 24h] · [No obligation]</p>
+          <p class="cta-tertiary">3 · Prefer chat? <button type="button" data-action="whatsapp">WhatsApp us →</button></p>
+          <div class="hero-timeline" aria-label="Timelines">
+            <span>Audit [24h]</span><span>Planning [same day]</span><span>Website [X–X days]</span><span>Updates [24–48h]</span>
+          </div>
+          <p class="price-cue">[Price cue: from ₹X] · [No obligation] · [Accounts yours]</p>
         </div>
         <div class="hero-img">
           <div class="ph-img" role="img" aria-label="Placeholder for hero picture"><span>[Brilliant picture — owner relaxed, enquiries coming]</span></div>
@@ -428,17 +518,16 @@
     </div>
   </section>
 
-  <section class="sec" id="home-services">
+  <section class="sec" id="sec-services" data-anno="services" data-progress="Services">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">02 · Services — all 20</span>
+        <span class="tag">02 · Services — 4 pathways, 20 services</span>
         <h2>[Hook headline — services]</h2>
-        <p class="sub">[Pain line — one line.] Tap any card to open its service page.</p>
+        <p class="sub">[Pain line — one line.] Pick a pathway first. Open it to see its services — no wall of 20 cards.</p>
       </div>
       <div class="formula" data-formula></div>
-      <div class="chip-row" data-filter-row style="margin-bottom:24px" role="group" aria-label="Filter services"></div>
-      <div class="grid c5" data-service-grid></div>
-      <p class="empty-note" data-empty>No services in this group.</p>
+      <div class="grid c2" data-pathways></div>
+      <div class="btn-row"><a class="btn" href="#/services">See All 20 Services →</a></div>
       <div class="not-sure">
         <h3>Not sure what you need?</h3>
         <a class="btn" href="#/audit">Free Audit: Missing / Solve Map →</a>
@@ -446,7 +535,7 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-audit" data-anno="audit" data-progress="Audit">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">03 · Free Audit</span>
@@ -474,7 +563,7 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-why" data-anno="why" data-progress="Why Us">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">04 · Why Us</span>
@@ -492,7 +581,7 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-pricing" data-anno="pricing" data-progress="Pricing">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">05 · Pricing + Timelines</span>
@@ -508,7 +597,7 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-work" data-anno="work" data-progress="Work">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">06 · Work — Brandity Live</span>
@@ -536,7 +625,7 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-inspo" data-anno="inspo" data-progress="Inspo">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">07 · Design Inspo</span>
@@ -549,7 +638,7 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-faq" data-anno="faq" data-progress="FAQ">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">08 · FAQ</span>
@@ -562,7 +651,7 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="sec-final" data-anno="final" data-progress="Start">
     <div class="wrap">
       <div class="cta-band">
         <span class="tag">[Final CTA]</span>
@@ -580,18 +669,24 @@
 
 <!-- ================= SERVICES ================= -->
 <div class="page" id="page-services">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="servicesPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / Services</p>
       <div class="sec-head">
-        <span class="tag solid">Services — all 20</span>
+        <span class="tag solid">Services — 4 pathways · 20 services</span>
         <h2>[Hook headline — everything handled in one place]</h2>
-        <p class="sub">[Pain line — no switching between providers.] Filter, then tap a card.</p>
+        <p class="sub">[Pain line — no switching between providers.] Start with a pathway. Full list only if you want it.</p>
       </div>
       <div class="formula" data-formula></div>
-      <div class="chip-row" data-filter-row style="margin-bottom:24px" role="group" aria-label="Filter services"></div>
-      <div class="grid c5" data-service-grid></div>
-      <p class="empty-note" data-empty>No services in this group.</p>
+      <div class="grid c2" data-pathways></div>
+      <div class="btn-row">
+        <button class="btn" type="button" id="show-all-services" aria-expanded="false">Show All 20 Services ↓</button>
+      </div>
+      <div id="all-services" hidden>
+        <div class="chip-row" data-filter-row style="margin:26px 0 24px" role="group" aria-label="Filter services"></div>
+        <div class="grid c5" data-service-grid></div>
+        <p class="empty-note" data-empty>No services in this group.</p>
+      </div>
       <div class="not-sure">
         <h3>Not sure what you need?</h3>
         <a class="btn" href="#/audit">Free Audit: Missing / Solve Map →</a>
@@ -603,7 +698,7 @@
 
 <!-- ================= SERVICE DETAIL ================= -->
 <div class="page" id="page-service">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="serviceDetail">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / <a href="#/services">Services</a> / <span id="svc-crumb">[Service name]</span></p>
       <span class="tag solid" id="svc-tag">Service</span>
@@ -669,7 +764,7 @@
 
 <!-- ================= FREE AUDIT ================= -->
 <div class="page" id="page-audit">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="auditPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / Free Audit</p>
       <div class="sec-head">
@@ -716,15 +811,6 @@
               <p class="err">Please write a valid phone number.</p>
             </div>
             <div class="field">
-              <label for="a-biz">Business name</label>
-              <input id="a-biz" name="business" type="text" placeholder="[Business name]">
-              <p class="err">Please write your business name.</p>
-            </div>
-            <div class="field">
-              <label for="a-site">Website / Google link <span style="font-weight:600;color:var(--g700)">(if any)</span></label>
-              <input id="a-site" name="site" type="text" placeholder="[yourwebsite.com — optional]">
-            </div>
-            <div class="field">
               <label for="a-need">What do you need most?</label>
               <select id="a-need" name="need">
                 <option value="">[Choose one]</option>
@@ -736,6 +822,17 @@
                 <option>Not sure — audit will tell</option>
               </select>
               <p class="err">Please choose one.</p>
+            </div>
+            <button class="btn small block" type="button" data-more="audit-more" aria-expanded="false" style="margin-bottom:18px">+ Add business details (optional)</button>
+            <div class="more-fields" id="audit-more">
+              <div class="field">
+                <label for="a-biz">Business name <span style="font-weight:600;color:var(--g700)">(optional)</span></label>
+                <input id="a-biz" name="business" type="text" placeholder="[Business name]">
+              </div>
+              <div class="field">
+                <label for="a-site">Website / Google link <span style="font-weight:600;color:var(--g700)">(if any)</span></label>
+                <input id="a-site" name="site" type="text" placeholder="[yourwebsite.com — optional]">
+              </div>
             </div>
             <button class="btn solid block" type="submit">Send — Get Audit in 24h →</button>
             <p class="price-cue" style="text-align:center">[No spam. No obligation.]</p>
@@ -759,7 +856,7 @@
 
 <!-- ================= WHY US ================= -->
 <div class="page" id="page-why">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="whyPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / Why Us</p>
       <div class="sec-head">
@@ -794,7 +891,7 @@
 
 <!-- ================= PRICING ================= -->
 <div class="page" id="page-pricing">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="pricingPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / Pricing</p>
       <div class="sec-head">
@@ -804,6 +901,14 @@
       </div>
       <div class="formula" data-formula></div>
       <div class="grid c3" id="plan-grid"></div>
+      <div class="compare-plans" role="table" aria-label="Plan comparison">
+        <div class="row head"><div>[Compare]</div><div>Care Plan</div><div>Website</div><div>Growth</div></div>
+        <div class="row"><div>Best for</div><div>[Existing website]</div><div>[New / redo website]</div><div>[Website + marketing]</div></div>
+        <div class="row"><div>Timeline</div><div>[Updates 24–48h]</div><div>[X–X days]</div><div>[Monthly plan]</div></div>
+        <div class="row"><div>Price cue</div><div>[From ₹X / month]</div><div>[From ₹X]</div><div>[Quote after audit]</div></div>
+        <div class="row"><div>Handling &amp; backup</div><div>✓ [Included]</div><div>— [Add care plan]</div><div>✓ [Included]</div></div>
+        <div class="row"><div>Accounts yours</div><div>✓</div><div>✓</div><div>✓</div></div>
+      </div>
 
       <h3 style="font-size:1.6rem;margin:48px 0 6px">How long it takes</h3>
       <p style="color:var(--g700)">Tap a step.</p>
@@ -838,7 +943,7 @@
 
 <!-- ================= WORK / BRANDITY ================= -->
 <div class="page" id="page-work">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="workPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / Work</p>
       <div class="sec-head">
@@ -903,7 +1008,7 @@
 
 <!-- ================= DESIGN INSPO ================= -->
 <div class="page" id="page-inspo">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="inspoPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / Design Inspo</p>
       <div class="sec-head">
@@ -925,7 +1030,7 @@
 
 <!-- ================= FAQ ================= -->
 <div class="page" id="page-faq">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="faqPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / FAQ</p>
       <div class="sec-head">
@@ -945,7 +1050,7 @@
 
 <!-- ================= CONTACT ================= -->
 <div class="page" id="page-contact">
-  <section class="sec" style="border-top:0">
+  <section class="sec" style="border-top:0" data-anno="contactPage">
     <div class="wrap">
       <p class="crumbs"><a href="#/home">Home</a> / Contact</p>
       <div class="sec-head">
@@ -970,11 +1075,6 @@
               <p class="err">Please write a valid phone number.</p>
             </div>
             <div class="field">
-              <label for="c-biz">Business</label>
-              <input id="c-biz" name="business" type="text" placeholder="[Business name + city]">
-              <p class="err">Please write your business.</p>
-            </div>
-            <div class="field">
               <label for="c-need">What do you need?</label>
               <select id="c-need" name="need">
                 <option value="">[Choose one]</option>
@@ -988,6 +1088,12 @@
               </select>
               <p class="err">Please choose one.</p>
             </div>
+            <button class="btn small block" type="button" data-more="contact-more" aria-expanded="false" style="margin-bottom:18px">+ Add business, day &amp; time (optional)</button>
+            <div class="more-fields" id="contact-more">
+            <div class="field">
+              <label for="c-biz">Business <span style="font-weight:600;color:var(--g700)">(optional)</span></label>
+              <input id="c-biz" name="business" type="text" placeholder="[Business name + city]">
+            </div>
             <div class="field">
               <label>Pick a day</label>
               <div class="slot-row" id="day-slots" role="group" aria-label="Pick a day"></div>
@@ -999,6 +1105,7 @@
             <div class="field">
               <label for="c-msg">Message <span style="font-weight:600;color:var(--g700)">(optional)</span></label>
               <textarea id="c-msg" name="message" placeholder="[Anything we should know]"></textarea>
+            </div>
             </div>
             <button class="btn solid block" type="submit">Send — Book My Call →</button>
             <p class="price-cue" style="text-align:center">[Same-day reply · Price first · No obligation]</p>
@@ -1092,6 +1199,8 @@
 </div>
 <button class="wa-fab" type="button" data-action="whatsapp" aria-label="Chat on WhatsApp"><span class="ring">WA</span>WhatsApp</button>
 
+<div id="grid-overlay" aria-hidden="true"><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<nav class="progress-rail" id="progress-rail" aria-label="Home sections"></nav>
 <div class="modal-back" id="modal-back">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-head">
@@ -1387,13 +1496,12 @@ $("#audit-form").addEventListener("submit",function(e){
   var name=$("#a-name"),phone=$("#a-phone"),biz=$("#a-biz"),need=$("#a-need");
   var ok=[checkField(name,name.value.trim().length>1),
           checkField(phone,validPhone(phone.value)),
-          checkField(biz,biz.value.trim().length>1),
           checkField(need,!!need.value)].every(Boolean);
   if(!ok){toast("Please fill the marked boxes.");return}
   var checks=$$('#audit-checks .check-item[aria-pressed="true"]').length;
   $("#audit-summary").innerHTML=summaryHTML([
     ["Name",esc(name.value.trim())],["WhatsApp",esc(phone.value.trim())],
-    ["Business",esc(biz.value.trim())],["Need",esc(need.value)],
+    ["Business",esc(biz.value.trim()||"—")],["Need",esc(need.value)],
     ["Worries ticked",checks+" / "+CHECKS.length],["Audit by","[Within 24h]"]
   ]);
   this.style.display="none";$("#audit-success").classList.add("on");
@@ -1405,12 +1513,11 @@ $("#contact-form").addEventListener("submit",function(e){
   var name=$("#c-name"),phone=$("#c-phone"),biz=$("#c-biz"),need=$("#c-need");
   var ok=[checkField(name,name.value.trim().length>1),
           checkField(phone,validPhone(phone.value)),
-          checkField(biz,biz.value.trim().length>1),
           checkField(need,!!need.value)].every(Boolean);
   if(!ok){toast("Please fill the marked boxes.");return}
   $("#contact-summary").innerHTML=summaryHTML([
     ["Name",esc(name.value.trim())],["WhatsApp",esc(phone.value.trim())],
-    ["Business",esc(biz.value.trim())],["Need",esc(need.value)],
+    ["Business",esc(biz.value.trim()||"—")],["Need",esc(need.value)],
     ["Day",picked($("#day-slots"))],["Time",picked($("#time-slots"))]
   ]);
   this.style.display="none";$("#contact-success").classList.add("on");
@@ -1475,6 +1582,169 @@ document.addEventListener("click",function(e){
   }
 });
 
+
+/* ---------------- pathways (4 groups, 20 services) ---------------- */
+var PATHWAYS=[
+ {id:"website",name:"Website",outcome:"[Outcome — a website that brings enquiries]",time:"[X–X days]",
+  ids:["website-design","ecommerce-shopify","catalogue","app-development","website-takeover"]},
+ {id:"found",name:"Get Found",outcome:"[Outcome — customers find you on Google]",time:"[X days]",
+  ids:["google-business-profile","seo-aeo-geo","branding-logo","content-social-media","print-qr-brandity","influencer"]},
+ {id:"sell",name:"Sell & Follow-up",outcome:"[Outcome — enquiries answered, bookings paid]",time:"[X days]",
+  ids:["whatsapp-business-api","enquiry-follow-up","booking-payments","reels-ai-video","automation-reports"]},
+ {id:"care",name:"Care & Security",outcome:"[Outcome — handled, backed up, safe]",time:"[Updates 24–48h]",
+  ids:["website-handling-care","digital-security-backup","domain-hosting-email","analytics"]}
+];
+function svcById(id){for(var i=0;i<SERVICES.length;i++)if(SERVICES[i].id===id)return SERVICES[i];return null}
+$$("[data-pathways]").forEach(function(wrap){
+  wrap.innerHTML=PATHWAYS.map(function(pw,i){
+    var items=pw.ids.map(function(id){
+      var s=svcById(id),onreq=id==="influencer";
+      return '<a class="pw-item" href="#/service/'+s.id+'"><span>'+s.name.replace(" (on request)","")
+        +(onreq?' <span class="onreq">on request</span>':"")
+        +'</span><small>[X days] · [From ₹X] →</small></a>';
+    }).join("");
+    return '<div class="card pathway" data-pathway="'+pw.id+'">'
+      +'<div class="svc-top"><span class="svc-icon">[icon]</span><span class="svc-num">'+(i+1)+"</span></div>"
+      +'<h3 style="font-size:1.35rem">'+pw.name+"</h3><p class=\"one\" style=\"color:var(--g700)\">"+pw.outcome+"</p>"
+      +'<div class="svc-meta"><span class="meta-chip dark">'+pw.time+'</span><span class="meta-chip">'+pw.ids.length+' services</span><span class="meta-chip">[From ₹X]</span></div>'
+      +'<button type="button" class="btn small block" data-pathway-toggle aria-expanded="false" style="margin-top:8px">See '+pw.ids.length+" services ↓</button>"
+      +'<div class="pw-list">'+items+"</div></div>";
+  }).join("");
+  wrap.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-pathway-toggle]");if(!btn)return;
+    var card=btn.closest(".pathway"),open=card.classList.contains("open");
+    $$(".pathway",wrap).forEach(function(c){
+      c.classList.remove("open");
+      var b=$("[data-pathway-toggle]",c);b.setAttribute("aria-expanded","false");
+      b.textContent=b.textContent.replace("↑","↓").replace("Hide","See");
+    });
+    if(!open){
+      card.classList.add("open");btn.setAttribute("aria-expanded","true");
+      btn.textContent=btn.textContent.replace("↓","↑").replace("See","Hide");
+    }
+  });
+});
+var showAllBtn=$("#show-all-services");
+if(showAllBtn)showAllBtn.addEventListener("click",function(){
+  var box=$("#all-services"),open=box.hidden;
+  box.hidden=!open;this.setAttribute("aria-expanded",open?"true":"false");
+  this.textContent=open?"Hide Full List ↑":"Show All 20 Services ↓";
+});
+document.addEventListener("click",function(e){
+  var m=e.target.closest("[data-more]");if(!m)return;
+  var box=document.getElementById(m.dataset.more),open=!box.classList.contains("on");
+  box.classList.toggle("on",open);m.setAttribute("aria-expanded",open?"true":"false");
+  m.textContent=open?m.textContent.replace("+ Add","− Hide"):m.textContent.replace("− Hide","+ Add");
+});
+
+/* ---------------- annotations ---------------- */
+var ANNO={
+ hero:["Win trust in 5 seconds; one clear next step","Can these people handle my website?","Audit click (primary), planning (secondary), WhatsApp (tertiary)","[Audit 24h · Planning same day · Build X–X days]","Team + manager, accounts yours — stated before price"],
+ services:["Show range without overwhelm: 4 pathways first","Do they do the thing I need?","Open a pathway → service page, or audit if unsure","[Timeline chip on every pathway + service]","One team for all 20 — no switching"],
+ audit:["Turn confusion into a named problem list","What is missing in my business?","Free audit form — 3 fields first","[Report in 24h]","Missing → Solve map, no jargon, no card"],
+ why:["Remove the switching / one-person fear","Why not a cheaper freelancer?","Planning call with manager","[Clear days + tracker]","Team, ownership, nearby visit, backup"],
+ pricing:["Price and time known before commitment","What will it cost and how long?","Pick plan → planning call; exact quote after audit","[Per-plan timeline + step tracker]","Price first, no surprise bill"],
+ work:["Proof over promises: live client site","Have they done this for someone real?","Open Brandity live → want same → audit","[Result timeline placeholder]","Real live work, checkable in one tap"],
+ inspo:["Help owner choose a look without words","What should my site look like?","Pick style → planning call","[Style picked = faster build]","We build the style, owner just points"],
+ faq:["Answer fears before they block the call","What could go wrong for me?","Audit / WhatsApp from every answer","[Timelines answered plainly]","Straight answers, manager reachable"],
+ final:["One last clear choice, three doors","What do I do now?","Audit / Planning / WhatsApp","[24h / same day]","Full why-strip repeated once, here only"],
+ servicesPage:["Full catalogue, pathway-first","Which of the 20 do I need?","Pathway → service; all-20 list on request","[Chip per service]","Everything under one team"],
+ serviceDetail:["One service: outcome, deliverables, price, time","What exactly do I get?","Audit / Planning / WhatsApp","[Timeline + price above the fold]","Why-strip + related services, no dead end"],
+ auditPage:["Convert: 3 fields, worries ticked","What will you check for me?","Submit → success summary","[24h reply promise]","Free, no card, missing/solve map"],
+ whyPage:["Side-by-side vs freelancer","Why pay a team?","Talk to manager","[Tracker vs no date]","8-point comparison, honest placeholders"],
+ pricingPage:["Compare plans, steps, tracker","Which plan, how long, what price?","Choose plan → contact pre-filled","[4 steps with times]","Comparison table + price promise"],
+ workPage:["Brandity deep proof","Is the proof real?","Live site link, then audit","[Before/after placeholders]","Screenshots + live link, not claims"],
+ inspoPage:["Style gallery by business type","Which look fits my business?","Style modal → use this style","[Faster decision = faster launch]","Owner points, team builds"],
+ faqPage:["All doubts, grouped answers","What am I still unsure about?","WhatsApp if unanswered","[—]","No question left blocking"],
+ contactPage:["Book planning call, 3 fields first","Who will I talk to, when?","Submit → booked summary","[Same-day reply]","Manager, nearby visit, no call-centre"]
+};
+$$("[data-anno]").forEach(function(sec){
+  var a=ANNO[sec.dataset.anno];if(!a)return;
+  var labels=["Purpose","User question","Conversion job","Timeline","Why us"];
+  var panel=document.createElement("div");
+  panel.className="anno";
+  panel.innerHTML="<h3>Annotation — "+sec.dataset.anno+"</h3><dl>"
+    +a.map(function(v,i){return "<div><dt>"+labels[i]+"</dt><dd>"+v+"</dd></div>"}).join("")+"</dl>";
+  var wrap=$(".wrap",sec);if(wrap)wrap.insertBefore(panel,wrap.firstChild);
+});
+
+/* ---------------- review tools ---------------- */
+function toolToggle(id,cls,onMsg,offMsg){
+  var btn=$(id);
+  btn.addEventListener("click",function(){
+    var on=document.body.classList.toggle(cls);
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    toast(on?onMsg:offMsg);
+  });
+  return btn;
+}
+toolToggle("#tool-annotate","annotate","Annotation mode on — purpose, question, job, timeline, why us.","Annotation mode off.");
+toolToggle("#tool-grid","show-grid","12-column grid on.","Grid off.");
+var previewBtn=$("#tool-preview");
+previewBtn.addEventListener("click",function(){
+  var on=document.body.classList.toggle("preview-mobile");
+  previewBtn.setAttribute("aria-pressed",on?"true":"false");
+  previewBtn.textContent="Preview: "+(on?"Mobile 430px":"Desktop");
+  toast(on?"Mobile preview — 430px frame, sticky Audit / WhatsApp / Call.":"Desktop preview.");
+});
+$("#tool-flow").addEventListener("click",function(){
+  openModal("Flow map — Audit · Planning · Contact",
+    '<div class="flow-map">'
+    +'<div class="flow-node"><b>[Entry]</b><small>Google search · WhatsApp forward · referral · print QR</small></div>'
+    +'<div class="flow-arrow">↓</div>'
+    +'<div class="flow-node"><b>Hero — tagline + trust + timeline</b><small>5 seconds: who, what, how fast, price cue</small></div>'
+    +'<div class="flow-arrow">↓ &nbsp;three doors, in priority order&nbsp; ↓</div>'
+    +'<div class="flow-3">'
+    +'<a class="flow-node dark" href="#/audit" data-close-modal><b>1 · Free Audit</b><small>Unsure owners. 3 fields → Missing / Solve map in 24h.</small></a>'
+    +'<a class="flow-node" href="#/contact" data-close-modal><b>2 · Planning Call</b><small>Ready owners. Manager call, same day, price + timeline agreed.</small></a>'
+    +'<a class="flow-node" href="#/contact" data-close-modal><b>3 · Contact / WhatsApp</b><small>Chat-first owners. Direct line, nearby visit option.</small></a>'
+    +"</div>"
+    +'<div class="flow-arrow">↓</div>'
+    +'<div class="flow-node"><b>Quote — price first, days told</b><small>No surprise bill. Accounts in owner name.</small></div>'
+    +'<div class="flow-arrow">↓</div>'
+    +'<div class="flow-node"><b>Build — tracker visible</b><small>Design → Content → Launch → Google. Owner approves, team does tech.</small></div>'
+    +'<div class="flow-arrow">↓</div>'
+    +'<div class="flow-node dark"><b>Care — handling, backup, security, report</b><small>Updates 24–48h. No switching, ever needed.</small></div>'
+    +"</div>");
+});
+$("#tool-specs").addEventListener("click",function(){
+  openModal("Wireframe specs — best-practice rules",
+    '<div class="spec-list">'
+    +"<div><b>Type</b>18px body minimum, big headings, simple words. Older owners read without zooming.</div>"
+    +"<div><b>Tap targets</b>Buttons 56px+, chips 46px+, list rows 52px+. Nothing smaller than 48px.</div>"
+    +"<div><b>Contrast &amp; focus</b>Black on white (21:1). Dashed focus ring on every interactive element. Colour later must keep 4.5:1.</div>"
+    +"<div><b>Grid</b>12 columns desktop, 20px gutters, 1220px max. One column mobile. Toggle Grid to check alignment.</div>"
+    +"<div><b>Hierarchy</b>One primary action per section. Audit first, Planning second, WhatsApp third — same order everywhere.</div>"
+    +"<div><b>Forms</b>3 fields first (name, WhatsApp, need). Everything else optional, behind one tap.</div>"
+    +"<div><b>Disclosure</b>4 pathways before 20 services. Full list, filters and details only on request.</div>"
+    +"<div><b>Every section</b>Hook → Pain → Unique proof → Timeline → Price cue → CTA. Turn on Annotate to audit each one.</div>"
+    +"</div>");
+});
+
+/* ---------------- sticky section progress (home) ---------------- */
+var rail=$("#progress-rail");
+var homeSecs=$$("#page-home [data-progress]");
+rail.innerHTML=homeSecs.map(function(sec,i){
+  return '<button type="button" data-rail="'+sec.id+'" title="'+sec.dataset.progress+'" aria-label="Go to '+sec.dataset.progress+'">'+(i+1)+"</button>";
+}).join("");
+rail.addEventListener("click",function(e){
+  var b=e.target.closest("[data-rail]");if(!b)return;
+  document.getElementById(b.dataset.rail).scrollIntoView({behavior:"smooth"});
+});
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        $$("[data-rail]",rail).forEach(function(b){
+          if(b.dataset.rail===en.target.id)b.setAttribute("aria-current","true");
+          else b.removeAttribute("aria-current");
+        });
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  homeSecs.forEach(function(sec){io.observe(sec)});
+}
+
 /* ---------------- router ---------------- */
 var PAGES=["home","services","service","audit","why","pricing","work","inspo","faq","contact"];
 var TITLES={home:"Hashopper — Wireframe Layout",services:"Services — Hashopper Wireframe",
@@ -1503,6 +1773,7 @@ function route(){
   });
   if(page==="service")renderService(parts[1]||"");
   else document.title=TITLES[page]||TITLES.home;
+  rail.classList.toggle("on",page==="home");
   setDrawer(false);closeModal();
   window.scrollTo({top:0,left:0,behavior:"instant"});
 }
