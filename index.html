@@ -679,6 +679,150 @@
     .drawn-audit{height:320px}
     .drawn-trust{height:288px;margin-top:26px}
   }
+
+  /* ===== Zoomed-out view (~88% scale) so each section fits the screen =====
+     Same structure, content, pricing, logo, mascot and pictures — only the
+     scale, spacing and image heights come down. Body text stays readable:
+     16px on desktop and never below 16px on phones. */
+  html{font-size:15px;scroll-padding-top:118px}
+  html,body{overflow-x:clip}
+  body{font-size:16px;line-height:1.5}
+  img,figure{max-width:100%}
+  .grid>*,.hero-grid>*,.flow>*,.compare .row>*{min-width:0}
+  .wrap{max-width:1120px;padding:0 18px}
+
+  /* header / nav, tighter so the sticky bar covers less */
+  .topbar .wrap{gap:3px 18px;padding-top:5px;padding-bottom:5px;font-size:.78rem}
+  .nav{gap:10px;padding-top:8px;padding-bottom:8px}
+  .logo .logo-img{height:38px}
+  footer .logo .logo-img{height:46px}
+  .nav-links a{padding:8px 6px;font-size:.88rem}
+  .nav .btn{min-height:42px;padding:7px 15px;font-size:.92rem}
+  .burger{width:44px;height:44px}
+  .drawer a{font-size:1rem;padding:11px 6px}
+
+  /* sections + headings */
+  section.sec{padding:38px 0;scroll-margin-top:110px}
+  .hero{padding:34px 0 40px}
+  .hero-grid{gap:32px}
+  .hero h1{font-size:clamp(2rem,4.2vw,3.05rem);margin-top:14px}
+  .hero .sub{margin-top:14px;font-size:1rem}
+  .sec-head h2{font-size:clamp(1.55rem,3vw,2.1rem);margin-top:11px}
+  .sec-head h2::after{margin-top:10px}
+  .sec-head .sub{margin-top:8px;font-size:.97rem}
+  .ticks{gap:8px 20px;margin-top:17px}
+  .price-cue{margin-top:12px;font-size:.8rem}
+  .trust{margin-top:30px;padding:14px 18px;gap:10px 22px}
+
+  /* cards, buttons, strips */
+  .card{padding:18px}
+  .grid{gap:15px}
+  .text-box{padding:18px}
+  .text-box ul{gap:7px}
+  .ph{padding:13px}
+  .btn{min-height:46px;padding:10px 20px;font-size:.96rem}
+  .btn.small{min-height:40px;padding:7px 15px}
+  .btn-row{gap:11px;margin-top:18px}
+  .chip{min-height:38px;padding:6px 13px;font-size:.88rem}
+  .formula{margin:14px 0 20px}
+  .formula div{padding:8px 4px}
+  .why-strip{padding:11px 16px;gap:6px 18px;font-size:.88rem}
+  .not-sure{margin-top:18px;padding:18px 22px}
+  .svc-card{padding:15px;gap:7px}
+  .svc-icon{width:42px;height:42px}
+  .check-item{min-height:50px;padding:11px 14px}
+  .check-grid{gap:10px;margin-top:13px}
+  .flow{gap:11px;margin-top:18px}
+  .compare .row>div{padding:12px 15px}
+  .plan .price{font-size:1.65rem;margin-top:6px}
+  .plan ul{gap:8px;margin:11px 0 16px}
+  .steps{margin-top:22px}
+  .steps button{padding:15px 10px}
+  .steps button .n{width:36px;height:36px;margin-bottom:7px}
+  .step-detail{padding:18px 20px}
+  .tracker{gap:9px}
+  .browser-bar{padding:9px 13px}
+  .browser .text-box{min-height:260px}
+  .inspo-card .text-box{min-height:120px}
+  .inspo-card .body{padding:15px 16px 18px}
+  .faq-item{margin-bottom:10px}
+  .faq-item>button{padding:15px 18px;min-height:54px;font-size:1rem}
+  .faq-item>button .pm{width:32px;height:32px}
+  .faq-body{padding:14px 18px 18px}
+  .contact-line{padding:12px 0;gap:12px}
+  .contact-line .ic{width:42px;height:42px}
+  .crumbs{margin-bottom:15px}
+  .cta-band{padding:26px}
+  .cta-band .why-strip{margin-top:19px}
+  .foot-grid{gap:26px;padding:34px 0 28px}
+  .foot-bottom{padding-top:14px}
+  .wa-fab{padding:11px 18px;font-size:.9rem}
+  .modal{padding:22px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+  /* forms */
+  form .field{margin-bottom:13px}
+  form label{margin-bottom:5px}
+  form input,form select,form textarea{min-height:48px;padding:11px 13px}
+  form textarea{min-height:88px}
+  .success{padding:22px}
+  .success .big-tick{width:58px;height:58px}
+
+  /* pictures + mascot, a step smaller so sections clear the fold */
+  .drawn-hero{height:315px;margin-bottom:16px}
+  .drawn-services{height:270px;margin-bottom:22px}
+  .drawn-audit{height:335px;margin-top:19px}
+  .drawn-trust{height:350px;margin-top:26px}
+  .hero-img{margin-top:58px}
+  .hero-img .text-box{padding:44px 24px}
+  .mascot-hero{width:90px;top:-58px}
+  .mascot-hero .say{right:80px}
+  .mascot-audit,.mascot-contact{width:70px;top:-47px}
+  .mascot-audit .say,.mascot-contact .say{right:64px}
+  #plan-grid,[data-plan-preview]{margin-top:48px}
+  .mascot-plan{width:66px;top:-50px}
+  .mascot-plan .say{right:59px}
+  .mascot-guard{width:72px;top:-44px}
+  .mascot-guard .say{right:66px}
+  .mascot-strip .mascot{width:66px}
+  .mascot-sleep{width:82px}
+  .places-pop{padding:11px 38px 11px 11px}
+  .places-pop img{width:38px}
+
+  @media(max-width:860px){
+    .hero-grid{gap:26px}
+    .hero-img .text-box{min-height:0}
+  }
+  @media(max-width:640px){
+    body{font-size:16px;padding-bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .wrap{padding:0 15px}
+    section.sec{padding:32px 0}
+    .hero{padding:28px 0 34px}
+    .logo .logo-img{height:34px}
+    footer .logo .logo-img{height:40px}
+    .topbar .wrap{font-size:.76rem;gap:2px 14px}
+    .card{padding:16px}
+    .text-box{padding:16px}
+    .cta-band{padding:22px 16px}
+    .drawn-hero{height:230px}
+    .drawn-services{height:170px;margin-bottom:18px}
+    .drawn-audit{height:270px}
+    .drawn-trust{height:245px;margin-top:20px}
+    .hero-img{margin-top:52px}
+    .hero-img .text-box{padding:42px 18px}
+    .mascot-hero{width:72px;top:-48px}
+    .mascot-hero .say{right:63px}
+    .mascot-audit,.mascot-contact{width:58px;top:-41px}
+    .mascot-audit .say,.mascot-contact .say{right:51px}
+    .mascot-plan{width:56px;top:-44px}
+    .mascot-plan .say{right:49px}
+    .mascot-guard{width:60px;top:-39px}
+    .mascot-guard .say{right:53px}
+    .mascot-sleep{width:64px;bottom:84px}
+    .foot-bottom{padding-bottom:84px}
+    .sticky-bar a,.sticky-bar button{min-height:54px;padding:9px 4px;font-size:.9rem}
+    .places-pop{bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .toast{bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
 </style>
 </head>
 <body>
